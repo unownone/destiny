@@ -1,0 +1,63 @@
+{
+  "name": "@unownone/destiny",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "lib": "tsc && tailwindcss -i tokens.css -o dist/style.css && node scope.mjs",
+    "dev": "npm run lib && vite",
+    "check": "tsc -p gallery.json",
+    "build": "npm run lib && npm run check && vite build --outDir site",
+    "test": "node verify.mjs",
+    "consumer": "bash consumer.sh",
+    "prepack": "npm run lib"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unownone/destiny.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/unownone/destiny/issues"
+  },
+  "homepage": "https://github.com/unownone/destiny#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.94.0",
+    "radix-ui": "^1.9.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "private": true,
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "peerDependencies": {
+    "react": "^18.3 || ^19",
+    "react-dom": "^18.3 || ^19"
+  }
+}

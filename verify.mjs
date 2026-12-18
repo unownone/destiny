@@ -1,0 +1,104 @@
+import { chromium } from "playwright";
+import { AxeBuilder } from "@axe-core/playwright";
+import assert from "node:assert/strict";
+import { preview } from "vite";
+const server = await preview({
+  build: { outDir: "site" },
+  preview: { host: "127.0.0.1" },
+});
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
+  args: ["--no-sandbox"],
+});
+try {
+  const page = await (await browser.newContext()).newPage();
+  page.setDefaultTimeout(3500);
+  page.on("pageerror", (e) => {
+    console.error(e);
+    process.exitCode = 1;
+  });
+  await page.goto(server.resolvedUrls.local[0]);
+  const click = (text) => page.getByText(text, { exact: true }).first().click();
+  const key = (k) => page.keyboard.press(k);
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const mode of ["light", "dark"]) {
+      for (const name of ["Foundations", "Components", "Resume AI", "JobOS"]) {
+        await page.locator("nav").getByText(name).click();
+        await page.locator("h1", { hasText: name }).waitFor();
+        assert(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          name,
+        );
+        if (name === "Foundations") {
+          await page.screenshot({
+            path: "/tmp/destiny-" + width + mode + ".png",
+          });
+          assert.match(
+            await page.locator("code").first().innerText(),
+            mode === "light" ? /FAF8F1/ : /15171C/,
+          );
+        }
+        const result = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+          .analyze();
+        console.log(
+          width,
+          mode,
+          name,
+          result.violations.length,
+          "axe violations",
+        );
+        for (const v of result.violations) {
+          console.error(
+            name,
+            mode,
+            width,
+            v.id,
+            v.nodes[0].target,
+            v.nodes[0].failureSummary,
+          );
+          process.exitCode = 1;
+        }
+      }
+      await page.locator(".theme").click();
+    }
+  }
+  await click("Components");
+  const trigger = page.getByText("View details");
+  await trigger.focus();
+  await key("Enter");
+  await page.getByRole("dialog").waitFor();
+  await key("Tab");
+  assert(
+    await page.evaluate(
+      () => !!document.activeElement.closest("[role=dialog]"),
+    ),
+  );
+  await key("Escape");
+  await page.getByRole("dialog").waitFor({ state: "detached" });
+  assert(await trigger.evaluate((e) => document.activeElement === e));
+  await click("Summary");
+  await key("ArrowRight");
+  await page.getByText("Version 1 saved").waitFor();
+  await click("Resume AI");
+  await page.getByLabel("Full name").fill("Sam Green");
+  await page.getByText("Sam Green").waitFor();
+  await click("Save draft");
+  await page.getByText("Draft saved for this session").waitFor();
+  await page.reload();
+  await page.getByText("Sam Green").waitFor();
+  await click("JobOS");
+  await page.getByRole("button", { name: /Figma/ }).click();
+  await page.locator("article h3", { hasText: "Figma" }).waitFor();
+  await click("Mark followed up");
+  await click("Undo follow-up");
+  await page.getByLabel("Search applications").fill("xyz");
+  await page.getByText(/No matches/).waitFor();
+  console.log("Flows complete");
+} finally {
+  await browser.close();
+  await server.close();
+}
