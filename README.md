@@ -130,3 +130,7 @@ Set `data-scheme="grove"`, `"orchid"` or `"paper"` on the same element as `.dest
 Edit `schemes.css` for palettes, display faces, corner radii and elevation. The React bundle includes these through tokens.css. The portfolio vendors schemes.css directly, with data-scheme and dark on the document root. Update its copy when releasing changes.
 
 Use the controlled `AppearancePanel` in settings. Pass `value`, `defaults`, the resolved `dark` boolean and `onChange`. The host applies density to workspace spacing and resolves system mode with matchMedia.
+
+## Signal · 1.3
+
+Space Grotesk Variable is the UI family across all schemes. The library bundles the font files and OFL license. Keep the files directory next to style.css. Signal uses 2px corners, joined tabs and a 3px offset shadow on standard and large actions. Keep authored document typography separate from the UI.

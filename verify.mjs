@@ -18,6 +18,8 @@ try {
     process.exitCode = 1;
   });
   await page.goto(server.resolvedUrls.local[0]);
+  await page.evaluate(() => document.fonts.ready);
+  assert(await page.evaluate(() => Array.from(document.fonts).some(font => font.family.includes("Space Grotesk") && font.status === "loaded")));
   const click = (text) => page.getByText(text, { exact: true }).first().click();
   const key = (k) => page.keyboard.press(k);
   for (const width of [1280, 360]) {
@@ -126,7 +128,7 @@ try {
   await click("Resume AI");
   await page.getByLabel("Full name").fill("Sam Green");
   await page.getByText("Sam Green").waitFor();
-  await click("Save draft");
+  await page.getByRole("button", { name: "Save draft", exact: true }).click();
   await page.getByText("Draft saved for this session").waitFor();
   await page.reload();
   await page.getByText("Sam Green").waitFor();

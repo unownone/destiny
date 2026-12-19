@@ -74,7 +74,7 @@ a:hover,
 small,
 code,
 .type:last-child span {
-  font: 600 12px monospace;
+  font: 600 12px var(--ui-face);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -221,7 +221,7 @@ textarea {
 }
 .tools output,
 .demo output {
-  font: 13px monospace;
+  font: 13px var(--ui-face);
   color: var(--muted-foreground);
 }
 .filters {
@@ -314,3 +314,9 @@ textarea {
   header { flex-wrap: wrap; gap: 12px; }
   header nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 }
+.type:nth-child(3) span { font-size: 32px; font-weight: 650; letter-spacing: -.04em; }
+.type:nth-child(4) span { font-size: 16px; font-weight: 600; }
+.type:nth-child(5) span { font-weight: 450; }
+.type:last-child span { font-weight: 700; }
+.split label { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+.split label :is(input,textarea) { text-transform: none; letter-spacing: normal; font-size: 16px; }

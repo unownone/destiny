@@ -112,9 +112,11 @@ function Foundations({ dark }: { dark: boolean }) {
       </Section>
       <Section n="02" title="Typography">
         {[
-          ["Display", "Make it clear."],
-          ["Body", "Use plain language and leave space for the work."],
-          ["Metadata", "UPDATED 12 MAY · 09:41 UTC"],
+          ["Display · 700", "Make it clear."],
+          ["Heading · 650", "Design roles"],
+          ["Action · 600", "Save draft"],
+          ["Body · 450", "Use plain language and leave space for the work."],
+          ["Metadata · 700", "UPDATED 12 MAY · 09:41 UTC"],
         ].map(([label, value]) => (
           <div className="type" key={label}>
             <small>{label}</small>
@@ -300,7 +302,7 @@ function App() {
       <main>
         <div className="hero">
           <div>
-            <small>Design system &nbsp; / &nbsp; v1.2</small>
+            <small>Design system &nbsp; / &nbsp; v1.3</small>
             <h1>
               {pages[page]}
               <span>.</span>

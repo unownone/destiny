@@ -34,7 +34,8 @@
   --radius-lg: calc(var(--radius) + 2px);
 }
 :scope {
-  font-family: Arial, sans-serif;
+  --ui-face: "Space Grotesk Variable", sans-serif;
+  font-family: var(--ui-face);
   color: var(--foreground);
   background: var(--background);
   line-height: 1.5;
@@ -196,3 +197,55 @@ button:enabled {
   background: linear-gradient(90deg,var(--primary) 36%,var(--highlight) 36% 70%,var(--secondary) 70%);
 }
 .destiny-appearance > button { color: var(--primary); justify-self: start; min-height: 40px; }
+
+/* Signal uses the same geometry and type across all palettes. */
+:scope.destiny {
+  --display-face: var(--ui-face);
+  --radius: 2px;
+  --action-depth: 3px 3px 0 var(--foreground);
+}
+.destiny-scheme, [data-slot="button"], [data-slot="tabs-trigger"] {
+  font-family: var(--ui-face);
+  font-weight: 650;
+}
+[data-slot="badge"] {
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+[data-slot="button"]:is([data-variant="default"], [data-variant="outline"]):is([data-size="default"], [data-size="lg"]) {
+  border: 1.5px solid var(--foreground);
+  border-radius: var(--radius);
+  min-height: 44px;
+  box-shadow: var(--action-depth);
+}
+[data-slot="button"]:enabled:active:is([data-variant="default"], [data-variant="outline"]):is([data-size="default"], [data-size="lg"]) {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="native-select"], [data-slot="select-trigger"]):not(:focus, [aria-invalid="true"], [data-slot="input-group-control"]) {
+  border-color: var(--foreground);
+  border-radius: var(--radius);
+}
+[data-slot="tabs-list"][data-variant="default"] {
+  padding: 0;
+  gap: 0;
+  background: var(--background);
+  border: 1px solid var(--foreground);
+  border-radius: var(--radius);
+  min-height: 44px;
+}
+[data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-trigger"] {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  color: var(--foreground);
+  &[data-state="active"] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: none;
+  }
+
+}
+[data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] {
+  border-inline-start: 1px solid var(--foreground);
+}

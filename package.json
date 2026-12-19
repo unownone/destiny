@@ -1,6 +1,6 @@
 {
   "name": "@unownone/destiny",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Shared React components and scoped light and dark themes for unownone products",
   "scripts": {
     "lib": "tsc && tailwindcss -i tokens.css -o dist/style.css && node scope.mjs",
@@ -27,6 +27,7 @@
   "homepage": "https://github.com/unownone/destiny#readme",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/space-grotesk": "5.3.1",
     "@tailwindcss/cli": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
