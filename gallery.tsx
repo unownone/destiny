@@ -1,3 +1,4 @@
+import { Components } from "./catalog";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -6,27 +7,9 @@ import {
   Copy,
   Check,
   ArrowUpRight,
-  Asterisk,
   ArrowRight,
 } from "lucide-react";
-import {
-  Button,
-  Input,
-  Textarea,
-  Badge,
-  Alert,
-  AlertTitle,
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetTitle,
-  SheetDescription,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-  RecordList,
-} from "./ui";
+import { Button, Input, Textarea, Badge, RecordList } from "./ui";
 import "./dist/style.css";
 import "./gallery.css";
 
@@ -142,77 +125,6 @@ function Foundations({ dark }: { dark: boolean }) {
           Use 8 px between related controls, 16 px within groups and 32 px
           between groups. Keep transitions under 200 ms and respect reduced
           motion.
-        </p>
-      </Section>
-    </>
-  );
-}
-function Inspector() {
-  return (
-    <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline">
-          View details <ArrowUpRight />
-        </Button>
-      </SheetTrigger>
-      <SheetContent>
-        <SheetTitle>Detail sheet</SheetTitle>
-        <SheetDescription>
-          Keep the current task in view while inspecting one record. Press
-          Escape to return.
-        </SheetDescription>
-      </SheetContent>
-    </Sheet>
-  );
-}
-function Components() {
-  const [status, set] = useState("Ready");
-  return (
-    <>
-      <Section n="01" title="Actions">
-        <div className="row">
-          <Button onClick={() => set("Changes saved")}>Save changes</Button>
-          <Inspector />
-          <Button variant="ghost" onClick={() => set("Ready")}>
-            Reset
-          </Button>
-          <Button disabled>Unavailable</Button>
-        </div>
-        <p role="status">{status}</p>
-        <p>
-          Use one primary action per task. Outline opens secondary actions.
-          Ghost keeps low-priority actions quiet.
-        </p>
-      </Section>
-      <Section n="02" title="Fields">
-        <label>
-          Email
-          <Input type="email" placeholder="name@example.com" />
-        </label>
-        <label>
-          Note
-          <Textarea aria-invalid aria-describedby="hint" defaultValue=" " />
-        </label>
-        <p id="hint">Invalid example — enter a note before saving.</p>
-      </Section>
-      <Section n="03" title="Navigation & feedback">
-        <Tabs defaultValue="summary">
-          <TabsList aria-label="Record">
-            <TabsTrigger value="summary">Summary</TabsTrigger>
-            <TabsTrigger value="history">History</TabsTrigger>
-          </TabsList>
-          <TabsContent value="summary">
-            <Badge>Draft</Badge>
-          </TabsContent>
-          <TabsContent value="history">
-            <Alert>
-              <AlertTitle>Version 1 saved</AlertTitle>
-            </Alert>
-          </TabsContent>
-        </Tabs>
-        <p>
-          Use tabs for peer views, badges for persistent state and alerts for
-          important changes. Use arrow keys to switch tabs.
         </p>
       </Section>
     </>
@@ -357,7 +269,7 @@ function App() {
     <div className="wrap">
       <header>
         <a href="#Foundations" className="brand">
-          <Asterisk size={44} strokeWidth={3} />
+          <span className="destiny-mark" aria-hidden="true" />
           Destiny
         </a>
         <nav>
@@ -396,7 +308,7 @@ function App() {
         </div>
         {[
           <Foundations dark={dark} />,
-          <Components />,
+          page === 1 ? <Components /> : null,
           <Resume />,
           <Board />,
         ].map((x, i) => (

@@ -1,3 +1,4 @@
+import { useDestinyPortal } from "./portal.js";
 import * as React from "react";
 import { cn } from "./utils.js";
 import { XIcon } from "lucide-react";
@@ -53,8 +54,9 @@ function SheetContent({
   container?: HTMLElement;
   showCloseButton?: boolean;
 }) {
+  const portal = useDestinyPortal();
   return (
-    <SheetPortal container={container}>
+    <SheetPortal container={container ?? portal}>
       <SheetOverlay />
       <SheetPrimitive.Content
         data-slot="sheet-content"

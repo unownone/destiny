@@ -32,6 +32,20 @@ try {
           ),
           name,
         );
+        if (name === "Resume AI") {
+          for (const name of ["Full name", "Summary"]) {
+            const field = page.getByRole("textbox", { name, exact: true });
+            await field.focus();
+            await page.waitForTimeout(250);
+            const [outline, shadow, border] = await field.evaluate((el) => {
+              const style = getComputedStyle(el);
+              return [style.outlineStyle, style.boxShadow, style.borderWidth];
+            });
+            assert.equal(outline, "none");
+            assert.match(shadow, /inset/);
+            assert.equal(border, "1px");
+          }
+        }
         if (name === "Foundations") {
           await page.screenshot({
             path: "/tmp/destiny-" + width + mode + ".png",
@@ -67,6 +81,32 @@ try {
     }
   }
   await click("Components");
+  const filter = page.getByRole("searchbox", { name: "Search components" });
+  await filter.waitFor();
+  assert.equal(await page.locator("[data-demo]").count(), 66);
+  await filter.fill("multi select");
+  await page.locator("[data-demo=Button]").waitFor({ state: "detached" });
+  assert.equal(await page.locator("[data-demo]").count(), 1);
+  await page.getByRole("button", { name: "Locations (1)" }).click();
+  await page.getByRole("checkbox", { name: "London" }).click();
+  await key("Escape");
+  await page.getByText("Berlin, London").waitFor();
+  await filter.fill("combobox");
+  await page.getByRole("combobox").fill("tok");
+  await page.getByRole("option", { name: "Tokyo" }).click();
+  assert.equal(await page.getByRole("combobox").inputValue(), "Tokyo");
+  await filter.fill("data table");
+  await click("Roles");
+  assert.equal(
+    await page
+      .locator("[data-demo=DataTable] tbody tr")
+      .first()
+      .locator("td")
+      .first()
+      .innerText(),
+    "Research",
+  );
+  await filter.fill("");
   const trigger = page.getByText("View details");
   await trigger.focus();
   await key("Enter");

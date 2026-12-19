@@ -3,6 +3,16 @@
 @source "./ui";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-sidebar: var(--secondary);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--background);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--primary);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -76,5 +86,98 @@ button:enabled {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* A single 2px stroke inside the field avoids stacking a ring and an outline. */
+:is(
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="native-select"],
+  [data-slot="sidebar-input"],
+  [data-slot="select-trigger"]
+):focus {
+  --field-focus: var(--primary);
+  border-color: var(--field-focus);
+  box-shadow: inset 0 0 0 1px var(--field-focus);
+  outline: none;
+}
+:is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="native-select"],
+    [data-slot="sidebar-input"],
+    [data-slot="select-trigger"]
+  )[aria-invalid="true"]:focus {
+  --field-focus: var(--destructive);
+}
+@media (forced-colors: active) {
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="native-select"],
+    [data-slot="sidebar-input"],
+    [data-slot="select-trigger"]
+  ):focus {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
+:scope {
+  --radius: 4px;
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --spacing-unit: 4px;
+  --type-display: clamp(2.5rem, 6vw, 5rem);
+  --type-heading: 1.75rem;
+  --type-body: 1rem;
+  --type-label: 0.875rem;
+  --type-meta: 0.75rem;
+}
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+}
+[data-slot="input-group-control"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+[data-slot="input-group"]:has([data-slot="input-group-control"]:focus) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+@media (forced-colors: active) {
+  [data-slot="input-group"]:focus-within {
+    outline: 2px solid Highlight;
+  }
+}
+[data-slot="command-input"]:focus {
+  outline: none;
+}
+[data-slot="command-input-wrapper"]:focus-within {
+  border-color: var(--primary);
+}
+[data-slot="textarea"]::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+[data-slot="input-group"]:has([aria-invalid="true"]:focus) {
+  border-color: var(--destructive);
+  box-shadow: inset 0 0 0 1px var(--destructive);
+}
+[data-slot="combobox-chip-input"]:focus {
+  outline: none;
+}
+[data-slot="combobox-chips"]:has([data-slot="combobox-chip-input"]:focus) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+@media (forced-colors: active) {
+  [data-slot="combobox-chips"]:focus-within,
+  [data-slot="command-input-wrapper"]:focus-within {
+    outline: 2px solid Highlight;
   }
 }

@@ -26,7 +26,7 @@ footer {
   padding: 22px 0;
 }
 header,
-section,
+:where(.wrap main > div) > section,
 footer {
   border-top: 1px solid var(--foreground);
 }
@@ -44,7 +44,7 @@ nav {
   gap: clamp(16px, 3vw, 48px);
   font-weight: 600;
 }
-.brand svg,
+.brand .destiny-mark,
 small,
 h1 span,
 [aria-current],
@@ -92,7 +92,7 @@ h1 {
 .hero p {
   font-size: clamp(17px, 1.6vw, 22px);
 }
-section {
+:where(.wrap main > div) > section {
   padding: 32px 0 48px;
 }
 h2 {
@@ -121,11 +121,11 @@ h2 {
   color: var(--muted-foreground);
 }
 code,
-section p,
+:where(.wrap main > div) > section p,
 .type small {
   color: var(--muted-foreground);
 }
-section p {
+:where(.wrap main > div) > section p {
   margin-top: 16px;
   font-size: 15px;
 }
@@ -164,7 +164,7 @@ h3 {
   font-size: 40px;
   margin-top: 20px;
 }
-label {
+.split label {
   display: grid;
   gap: 8px;
   font-weight: 600;
@@ -204,4 +204,91 @@ textarea {
     display: grid;
     gap: 12px;
   }
+}
+.catalog {
+  border-top: 1px solid;
+  padding: 28px 0;
+}
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tools input {
+  max-width: 420px;
+}
+.tools output,
+.demo output {
+  font: 13px monospace;
+  color: var(--muted-foreground);
+}
+.filters {
+  gap: 6px;
+  margin: 18px 0 32px;
+}
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  column-gap: 32px;
+}
+.specimen {
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding: 26px 0 36px;
+}
+.specimen h2 {
+  font-size: 28px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.specimen p {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin-top: 24px;
+}
+.demo > button,
+.demo > [data-slot="avatar"] {
+  justify-self: start;
+}
+.demo label {
+  margin: 0;
+}
+.demo form {
+  display: grid;
+  gap: 12px;
+}
+.target {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  height: 100%;
+  background: var(--secondary);
+  font-size: 14px;
+}
+.demo [data-slot="sidebar-wrapper"] {
+  min-height: 0;
+}
+.demo nav {
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+.demo [data-slot="calendar"] {
+  max-width: 100%;
+  --cell-size: min(2rem, 10vw);
+}
+.destiny-mark {
+  width: 39px;
+  height: 39px;
+  margin-right: 4px;
+  background: var(--primary);
+  mask: url("/destiny.svg") center / contain no-repeat;
 }
