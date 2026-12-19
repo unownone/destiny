@@ -1,0 +1,32 @@
+name: Verify private package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-package.yml']
+permissions:
+  packages: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require private visibility and correct linked repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api users/unownone/packages/npm/destiny |
+            jq -e '.visibility == "private" and .repository.full_name == "unownone/destiny"'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@unownone'
+      - name: Install latest as a consumer
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm init -y
+          npm install --ignore-scripts @unownone/destiny react@19 react-dom@19
+          npm ls @unownone/destiny
+          node --input-type=module -e 'import { Button } from "@unownone/destiny"; import { accessSync } from "node:fs"; accessSync(new URL(import.meta.resolve("@unownone/destiny/style.css")))'
