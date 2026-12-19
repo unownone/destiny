@@ -1,3 +1,4 @@
+import { verifyControls } from "./verify-controls.mjs";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import assert from "node:assert/strict";
@@ -139,6 +140,7 @@ try {
   await click("Undo follow-up");
   await page.getByLabel("Search applications").fill("xyz");
   await page.getByText(/No matches/).waitFor();
+  await verifyControls(page);
   console.log("Flows complete");
 } finally {
   await browser.close();

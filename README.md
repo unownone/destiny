@@ -134,3 +134,7 @@ Use the controlled `AppearancePanel` in settings. Pass `value`, `defaults`, the 
 ## Signal · 1.3
 
 Space Grotesk Variable is the UI family across all schemes. The library bundles the font files and OFL license. Keep the files directory next to style.css. Signal uses 2px corners, joined tabs and a 3px offset shadow on standard and large actions. Keep authored document typography separate from the UI.
+
+## UI audit
+
+Run `npm run audit:destiny` before building. Consumers run the packaged audit with their UI source roots, including HTML templates and the stylesheet entry. TypeScript is required at build time. The check flags raw buttons, inputs, textareas, selects, labels, dialogs, progress indicators and tables in JSX, static HTML strings and direct element creation, plus direct imports from alternative primitive packages. Native links, and disclosure semantics remain available. The kit implements primitives in ui/ and audits the gallery as a consumer. Browser tests cover rendered controls, focus and menu placement.

@@ -156,3 +156,11 @@ export {
   DialogTitle,
   DialogTrigger,
 };
+
+// For hosts using top-layer showModal() and browser-managed focus restoration.
+export const NativeDialog = React.forwardRef<
+  HTMLDialogElement,
+  React.ComponentPropsWithoutRef<"dialog">
+>(function NativeDialog(props, ref) {
+  return <dialog data-slot="native-dialog" ref={ref} {...props} />;
+});

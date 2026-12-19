@@ -1,17 +1,19 @@
 {
   "name": "@unownone/destiny",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Shared React components and scoped light and dark themes for unownone products",
   "scripts": {
     "lib": "tsc && tailwindcss -i tokens.css -o dist/style.css && node scope.mjs",
     "dev": "npm run lib && vite",
     "check": "tsc -p gallery.json",
     "build": "npm run lib && npm run check && vite build --outDir site",
-    "test": "node verify.mjs",
+    "test": "node audit-ui.test.mjs && node verify.mjs",
     "consumer": "bash consumer.sh",
     "prepack": "npm run lib",
     "preview:upload": "npm run build && wrangler preview",
-    "preview:local": "npm run build && wrangler dev --local"
+    "preview:local": "npm run build && wrangler dev --local",
+    "audit:destiny": "node audit-ui.mjs catalog.tsx gallery.tsx index.html",
+    "prebuild": "npm run audit:destiny"
   },
   "repository": {
     "type": "git",
@@ -59,7 +61,8 @@
   },
   "files": [
     "dist",
-    "NOTICE"
+    "NOTICE",
+    "audit-ui.mjs"
   ],
   "exports": {
     ".": {

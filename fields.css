@@ -1,0 +1,102 @@
+/* Signal field surfaces. The same states apply to standalone and grouped inputs. */
+:scope {
+  --field-surface: color-mix(in srgb, var(--background) 28%, white);
+  --field-edge: 2px 2px 0 var(--foreground);
+}
+:scope.dark {
+  --field-surface: color-mix(in srgb, var(--background) 35%, var(--secondary));
+  --field-edge: 2px 2px 0 var(--input);
+}
+:is(
+  [data-slot="input"]:where(
+    :not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"])
+  ),
+  [data-slot="form-control"]:where(input, textarea, select),
+  [data-slot="textarea"],
+  [data-slot="sidebar-input"],
+  [data-slot="native-select"],
+  [data-slot="select-trigger"],
+  [data-slot="input-group"],
+  [data-slot="combobox-chips"]
+) {
+  --stroke: var(--foreground);
+  --active-stroke: var(--primary);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  background-color: var(--field-surface);
+  box-shadow: var(--field-edge);
+  color: var(--foreground);
+  font-family: var(--ui-face);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  min-height: 44px;
+  &:is([data-size="sm"], [data-slot="sidebar-input"]) {
+    min-height: 34px;
+  }
+  &:is([aria-invalid="true"], :user-invalid, :has([aria-invalid="true"])) {
+    --stroke: var(--destructive);
+    --active-stroke: var(--destructive);
+    box-shadow: 2px 2px 0 var(--stroke);
+  }
+  &:is(
+    :disabled,
+    [data-disabled],
+    [readonly],
+    :has(:disabled[data-slot="input-group-control"])
+  ) {
+    background: var(--secondary);
+    border-color: var(--input);
+    box-shadow: none;
+  }
+  &:is(
+    :focus,
+    :has([data-slot="input-group-control"]:focus),
+    :has([data-slot="combobox-chip-input"]:focus)
+  ) {
+    border-color: var(--active-stroke);
+    box-shadow: inset 0 0 0 1px var(--active-stroke);
+    outline: none;
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+  }
+}
+:is(
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="input-group-control"]
+)::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+textarea:is(
+  [data-slot="textarea"],
+  [data-slot="input-group-control"],
+  [data-slot="form-control"]
+) {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  min-height: calc(var(--field-rows, 3) * 1lh + 22px);
+  overflow-wrap: anywhere;
+  field-sizing: content;
+}
+[data-slot="textarea"] {
+  resize: vertical;
+}
+[data-slot="input-group-control"] {
+  font-size: inherit;
+}
+:is(
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="input-group-control"]
+)::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}

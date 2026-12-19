@@ -110,10 +110,13 @@ h2 {
   display: block;
   height: clamp(90px, 10vw, 148px);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius);
   margin-bottom: 12px;
 }
 .palette button {
+  display: block;
+  height: auto;
+  padding: 0;
   text-align: left;
 }
 .palette svg {
@@ -173,7 +176,7 @@ h3 {
 }
 input,
 textarea {
-  font-weight: 400;
+  font-weight: 500;
 }
 @media (max-width: 760px) {
   header {
@@ -301,7 +304,7 @@ textarea {
   font-weight: 600;
   margin-bottom: 24px;
 }
-.scheme-row span {
+.scheme-row > span {
   flex: 1;
   height: 12px;
   border-radius: var(--radius);

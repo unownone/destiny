@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 @import "./schemes.css";
+@import "./fields.css";
 @source "./ui";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {
@@ -31,7 +32,9 @@
   --color-accent-foreground: var(--foreground);
   --color-destructive: var(--destructive);
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
+  --radius-sm: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
 }
 :scope {
   --ui-face: "Space Grotesk Variable", sans-serif;
@@ -68,40 +71,6 @@ button:enabled {
   }
 }
 
-/* A single 2px stroke inside the field avoids stacking a ring and an outline. */
-:is(
-  [data-slot="input"],
-  [data-slot="textarea"],
-  [data-slot="native-select"],
-  [data-slot="sidebar-input"],
-  [data-slot="select-trigger"]
-):focus {
-  --field-focus: var(--primary);
-  border-color: var(--field-focus);
-  box-shadow: inset 0 0 0 1px var(--field-focus);
-  outline: none;
-}
-:is(
-    [data-slot="input"],
-    [data-slot="textarea"],
-    [data-slot="native-select"],
-    [data-slot="sidebar-input"],
-    [data-slot="select-trigger"]
-  )[aria-invalid="true"]:focus {
-  --field-focus: var(--destructive);
-}
-@media (forced-colors: active) {
-  :is(
-    [data-slot="input"],
-    [data-slot="textarea"],
-    [data-slot="native-select"],
-    [data-slot="sidebar-input"],
-    [data-slot="select-trigger"]
-  ):focus {
-    outline: 2px solid Highlight;
-    outline-offset: 1px;
-  }
-}
 :scope {
   --popover: var(--background);
   --popover-foreground: var(--foreground);
@@ -123,35 +92,14 @@ button:enabled {
   outline: none;
   box-shadow: none;
 }
-[data-slot="input-group"]:has([data-slot="input-group-control"]:focus) {
-  border-color: var(--primary);
-  box-shadow: inset 0 0 0 1px var(--primary);
-}
-@media (forced-colors: active) {
-  [data-slot="input-group"]:focus-within {
-    outline: 2px solid Highlight;
-  }
-}
 [data-slot="command-input"]:focus {
   outline: none;
 }
 [data-slot="command-input-wrapper"]:focus-within {
   border-color: var(--primary);
 }
-[data-slot="textarea"]::selection {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-[data-slot="input-group"]:has([aria-invalid="true"]:focus) {
-  border-color: var(--destructive);
-  box-shadow: inset 0 0 0 1px var(--destructive);
-}
 [data-slot="combobox-chip-input"]:focus {
   outline: none;
-}
-[data-slot="combobox-chips"]:has([data-slot="combobox-chip-input"]:focus) {
-  border-color: var(--primary);
-  box-shadow: inset 0 0 0 1px var(--primary);
 }
 @media (forced-colors: active) {
   [data-slot="combobox-chips"]:focus-within,
@@ -222,10 +170,6 @@ button:enabled {
   box-shadow: none;
   transform: translate(2px, 2px);
 }
-:is([data-slot="input"], [data-slot="textarea"], [data-slot="native-select"], [data-slot="select-trigger"]):not(:focus, [aria-invalid="true"], [data-slot="input-group-control"]) {
-  border-color: var(--foreground);
-  border-radius: var(--radius);
-}
 [data-slot="tabs-list"][data-variant="default"] {
   padding: 0;
   gap: 0;
@@ -248,4 +192,79 @@ button:enabled {
 }
 [data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] {
   border-inline-start: 1px solid var(--foreground);
+}
+
+/* Match framed surfaces and popovers without squaring circular indicators. */
+:is([data-slot="card"], [data-slot="attachment"], [data-slot="alert"],
+    [data-slot="menubar"], [data-slot="command"], [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"], [data-slot="native-dialog"], [data-slot="popover-content"],
+    [data-slot="hover-card-content"], [data-slot="select-content"],
+    [data-slot="combobox-content"], [data-slot$="menu-content"],
+    [data-slot$="menu-sub-content"], [data-slot="menubar-content"]) {
+  border-radius: var(--radius);
+  border-color: var(--foreground);
+  box-shadow: var(--action-depth);
+}
+:is([data-slot="checkbox"], [data-slot="radio-group-item"]):not([aria-invalid="true"], :disabled, :focus-visible) {
+  border-color: var(--foreground);
+}
+[data-slot="input-otp-slot"] {
+  background: var(--field-surface);
+  font-size: 16px;
+  border-color: var(--foreground);
+}
+[data-slot="input-otp-slot"][data-active="true"] {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+[data-slot="input-otp-slot"][aria-invalid="true"] { border-color: var(--destructive); }
+[data-slot="progress"], [data-slot="slider-track"] { border-radius: var(--radius); }
+[data-slot="label"]:has(+ :is(input, textarea, [data-slot="native-select-wrapper"])) {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+/* Leave room for the chevron and for the offset edge at the viewport boundary. */
+[data-slot="select-trigger"], [data-slot="native-select-wrapper"], [data-slot="native-select"] {
+  max-width: 100%;
+  min-width: 0;
+}
+[data-slot="select-trigger"] > span {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+[data-slot="select-trigger"].destiny-scheme {
+  width: 8rem;
+  flex: 0 1 8rem;
+  padding-inline: 12px;
+  cursor: pointer;
+}
+[data-slot="select-content"] {
+  --menu-width: min(calc(100vw - 24px), var(--radix-select-content-available-width, 100vw));
+  min-width: min(var(--radix-select-trigger-width, 8rem), var(--menu-width));
+  max-width: var(--menu-width);
+  max-height: min(20rem, var(--radix-select-content-available-height, 70dvh));
+}
+[data-slot="select-item"], [data-slot="dropdown-menu-item"] {
+  min-height: 36px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-slot="select-item"][data-state="checked"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+[data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"] {
+  max-width: min(calc(100vw - 24px), var(--radix-dropdown-menu-content-available-width, 100vw));
+  max-height: min(70dvh, var(--radix-dropdown-menu-content-available-height, 70dvh));
+  overflow: auto;
+}
+.destiny-appearance fieldset button {
+  display: block;
+  height: auto;
+  white-space: normal;
 }

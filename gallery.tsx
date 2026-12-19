@@ -10,7 +10,7 @@ import {
   ArrowUpRight,
   ArrowRight,
 } from "lucide-react";
-import { Button, Input, Textarea, Badge, RecordList } from "./ui";
+import { Button, Label, Input, Textarea, Badge, RecordList } from "./ui";
 import "./dist/style.css";
 import "./gallery.css";
 
@@ -84,7 +84,7 @@ function Foundations({ dark }: { dark: boolean }) {
               .trim()
               .toUpperCase();
             return (
-              <button
+              <Button variant="ghost"
                 key={key}
                 aria-label={"Copy " + name + " " + hex}
                 onClick={async () => {
@@ -102,7 +102,7 @@ function Foundations({ dark }: { dark: boolean }) {
                   {message === "Copied " + hex ? <Check /> : <Copy />}
                 </strong>
                 <code>{hex}</code>
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -157,7 +157,7 @@ function Resume() {
             S("Draft saved for this session");
           }}
         >
-          <label>
+          <Label>
             Full name
             <Input
               required
@@ -167,8 +167,8 @@ function Resume() {
                 S("");
               }}
             />
-          </label>
-          <label>
+          </Label>
+          <Label>
             Summary
             <Textarea
               required
@@ -179,7 +179,7 @@ function Resume() {
                 S("");
               }}
             />
-          </label>
+          </Label>
           <Button disabled={!name.trim() || !bio.trim()}>
             Save draft <ArrowRight />
           </Button>
@@ -211,14 +211,14 @@ function Board() {
     <Section n="01" title="Applications">
       <div className="split">
         <div>
-          <label>
+          <Label>
             Search applications
             <Input
               type="search"
               value={query}
               onChange={(e) => Q(e.target.value)}
             />
-          </label>
+          </Label>
           {active ? (
             <RecordList
               label="Applications"
@@ -288,7 +288,7 @@ function App() {
             </a>
           ))}
         </nav>
-        <button
+        <Button variant="ghost"
           className="theme"
           aria-label={dark ? "Light mode" : "Dark mode"}
           onClick={() => {
@@ -297,7 +297,7 @@ function App() {
           }}
         >
           {dark ? <Sun /> : <Moon />}
-        </button>
+        </Button>
       </header>
       <main>
         <div className="hero">
@@ -311,13 +311,13 @@ function App() {
           </div>
           <Orbit />
         </div>
-        <label className="scheme-row">Color scheme
+        <div className="scheme-row">Color scheme
           <SchemePicker value={scheme} onChange={next => {
             document.body.dataset.scheme = next;
             setScheme(next);
           }} />
           <span aria-hidden="true" />
-        </label>
+        </div>
         {[
           <Foundations dark={dark} />,
           page === 1 ? <Components /> : null,

@@ -1,3 +1,12 @@
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./select.js";
+import { Button } from "./button.js";
+
 export const schemes = { paper: "Paper", grove: "Grove", orchid: "Orchid" };
 export type Scheme = keyof typeof schemes;
 
@@ -9,18 +18,18 @@ export function SchemePicker({
   onChange: (scheme: Scheme) => void;
 }) {
   return (
-    <select
-      className="destiny-scheme"
-      aria-label="Color scheme"
-      value={value}
-      onChange={(event) => onChange(event.target.value as Scheme)}
-    >
-      {Object.entries(schemes).map(([id, name]) => (
-        <option key={id} value={id}>
-          {name}
-        </option>
-      ))}
-    </select>
+    <Select value={value} onValueChange={(id) => onChange(id as Scheme)}>
+      <SelectTrigger className="destiny-scheme" aria-label="Color scheme">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent position="popper" align="start" collisionPadding={12}>
+        {Object.entries(schemes).map(([id, name]) => (
+          <SelectItem key={id} value={id}>
+            {name}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -51,7 +60,8 @@ export function AppearancePanel({
         <legend>{title}</legend>
         <div>
           {(Object.keys(options) as Appearance[K][]).map((option) => (
-            <button
+            <Button
+              variant="ghost"
               type="button"
               key={option}
               aria-pressed={value[key] === option}
@@ -67,7 +77,7 @@ export function AppearancePanel({
                 </span>
               )}
               {options[option]}
-            </button>
+            </Button>
           ))}
         </div>
       </fieldset>
@@ -85,9 +95,9 @@ export function AppearancePanel({
         comfortable: "Comfortable",
         compact: "Compact",
       })}
-      <button type="button" onClick={() => onChange(defaults)}>
+      <Button variant="ghost" type="button" onClick={() => onChange(defaults)}>
         Reset to defaults
-      </button>
+      </Button>
     </div>
   );
 }
