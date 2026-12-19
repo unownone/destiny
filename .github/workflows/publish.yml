@@ -1,0 +1,45 @@
+name: Publish private Destiny
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: destiny-publish
+
+jobs:
+  publish:
+    if: github.repository == 'unownone/destiny' && github.event.repository.private && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@unownone'
+      - name: Match the tag to a stable library version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "v$version"
+      - run: npm ci
+      - run: npm run build
+      - run: npm pack --ignore-scripts
+      - name: Publish the tested build to GitHub Packages
+        run: npm publish ./unownone-destiny-*.tgz --ignore-scripts --registry=https://npm.pkg.github.com --access=restricted
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify the registry copy
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          cd "$RUNNER_TEMP"
+          npm pack "@unownone/destiny@$version" --ignore-scripts
+          cmp "unownone-destiny-$version.tgz" "$GITHUB_WORKSPACE/unownone-destiny-$version.tgz"

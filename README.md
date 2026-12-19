@@ -8,9 +8,41 @@ Use Node 24 and npm 11. From a clone, run `npm ci` and `npm run dev`. Open the U
 
 Edit components in `ui/` and semantic colors in `tokens.css`. Restart dev after changing utility classes or tokens to regenerate CSS. Gallery-only rules belong in `gallery.css`. Run `npm run build` for the ESM library, declarations and static gallery, then `npm test` and `npm run consumer`.
 
-## Consume without hosting
+## Install from GitHub Packages
 
-Run `npm pack` in Destiny after installing dependencies. From another React 18.3 or 19 app run `npm install --save-exact /absolute/path/to/unownone-destiny-1.0.0.tgz`. For a team pilot, vendor the reviewed tarball under a versioned relative path and commit the lockfile so CI can resolve it.
+Commit this line in the consuming project's .npmrc (workspace root for pnpm).
+
+```ini
+@unownone:registry=https://npm.pkg.github.com
+```
+
+For local development, use a GitHub classic personal access token with read:packages from an account with package access. Enter the token at the password prompt. Keep credentials out of Git.
+
+```sh
+npm login --scope=@unownone --auth-type=legacy --registry=https://npm.pkg.github.com
+npm install --save-exact @unownone/destiny
+# For pnpm projects use pnpm add -E @unownone/destiny instead
+```
+
+For GitHub Actions, grant each consuming repo Read under the package's Settings → Manage Actions access. Include unownone/jevsume and unownone/jobos when enabling their builds. Use the following in the install job. Adapt the working directory and lockfile command to the host project.
+
+```yaml
+permissions:
+  contents: read
+  packages: read
+steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-node@v4
+    with:
+      node-version: 24
+      registry-url: https://npm.pkg.github.com
+      scope: '@unownone'
+  - run: npm ci
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+For external builders use a read-only token stored as a build secret with registry-scoped npm authentication. Never bundle it into client code or Docker layers.
 
 ```tsx
 import '@unownone/destiny/style.css'
@@ -43,7 +75,7 @@ Hover indicates availability, visible outlines identify keyboard focus, pressed 
 
 ## Releases
 
-Keep shadcn source here. Review upstream diffs in Destiny, never regenerate components independently in consumers. Patch fixes, minor additive tokens and variants, major removals or incompatible default changes. Update the package version and lockfile, record visible changes and migration notes, rerun verification, pack, then replace each app's pinned tarball in a separate review. Keep the previous artifact for rollback. The package is private. No hosting or registry is required.
+Keep shadcn source here. Review upstream diffs in Destiny, never regenerate components independently in consumers. Patch fixes, minor additive tokens and variants, major removals or incompatible default changes. Run the checks, then use `npm version patch` (or minor or major) on clean main and `git push --atomic origin main vX.Y.Z` with the generated tag. The publish workflow checks the version, builds, publishes to GitHub Packages and compares the downloaded archive. Use a new version for every release. Pin versions in consumers, commit lockfiles and revert both dependency and lockfile to roll back. Local tarballs via npm pack remain useful for pre-release testing.
 
 ## TypeScript
 
