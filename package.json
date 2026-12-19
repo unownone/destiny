@@ -10,7 +10,7 @@
     "test": "node verify.mjs",
     "consumer": "bash consumer.sh",
     "prepack": "npm run lib",
-    "preview:upload": "npm run build && wrangler versions upload",
+    "preview:upload": "npm run build && wrangler preview",
     "preview:local": "npm run build && wrangler dev --local"
   },
   "repository": {
