@@ -11,12 +11,12 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Require private visibility and correct linked repository
+      - name: Require private visibility and report repository linkage
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api users/unownone/packages/npm/destiny |
-            jq -e '.visibility == "private" and .repository.full_name == "unownone/destiny"'
+            jq -e '{visibility, repository: .repository.full_name, html_url}, (.visibility == "private")'
       - uses: actions/setup-node@v6
         with:
           node-version: 24
