@@ -1,6 +1,6 @@
 {
   "name": "@unownone/destiny",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared React components and scoped light and dark themes for unownone products",
   "scripts": {
     "lib": "tsc && tailwindcss -i tokens.css -o dist/style.css && node scope.mjs",
