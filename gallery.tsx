@@ -7,7 +7,6 @@ import {
   Copy,
   Check,
   ArrowUpRight,
-  Asterisk,
   ArrowRight,
 } from "lucide-react";
 import { Button, Input, Textarea, Badge, RecordList } from "./ui";
@@ -270,7 +269,7 @@ function App() {
     <div className="wrap">
       <header>
         <a href="#Foundations" className="brand">
-          <Asterisk size={44} strokeWidth={3} />
+          <span className="destiny-mark" aria-hidden="true" />
           Destiny
         </a>
         <nav>

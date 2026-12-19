@@ -44,7 +44,7 @@ nav {
   gap: clamp(16px, 3vw, 48px);
   font-weight: 600;
 }
-.brand svg,
+.brand .destiny-mark,
 small,
 h1 span,
 [aria-current],
@@ -284,4 +284,11 @@ textarea {
 .demo [data-slot="calendar"] {
   max-width: 100%;
   --cell-size: min(2rem, 10vw);
+}
+.destiny-mark {
+  width: 39px;
+  height: 39px;
+  margin-right: 4px;
+  background: var(--primary);
+  mask: url("/destiny.svg") center / contain no-repeat;
 }
