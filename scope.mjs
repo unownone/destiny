@@ -4,3 +4,4 @@ fs.writeFileSync(
   "dist/style.css",
   "@scope (.destiny) {\n" + css.replaceAll(":root, :host", ":scope") + "\n}",
 );
+fs.writeFileSync("dist/style.css.d.ts", "export {};\n");

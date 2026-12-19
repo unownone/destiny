@@ -44,3 +44,17 @@ Hover indicates availability, visible outlines identify keyboard focus, pressed 
 ## Releases
 
 Keep shadcn source here. Review upstream diffs in Destiny, never regenerate components independently in consumers. Patch fixes, minor additive tokens and variants, major removals or incompatible default changes. Update the package version and lockfile, record visible changes and migration notes, rerun verification, pack, then replace each app's pinned tarball in a separate review. Keep the previous artifact for rollback. The package is private. No hosting or registry is required.
+
+## TypeScript
+
+Components and gallery use strict TypeScript. The package includes declarations for the component entry point and CSS side-effect import. Use TypeScript's Bundler or NodeNext resolution with matching React types. To reuse prop types in your own wrappers, derive them from the component.
+
+```tsx
+import type { ComponentProps } from "react"
+import { Button } from "@unownone/destiny"
+
+type ActionProps = ComponentProps<typeof Button>
+const action = { variant: "outline", size: "sm" } satisfies ActionProps
+```
+
+Run `npm run consumer` to compile the standalone TSX fixture against packed releases with React 18 and 19. The fixture checks event and callback inference and rejects invalid variants and numeric record ids.
