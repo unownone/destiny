@@ -116,3 +116,9 @@ const action = { variant: "outline", size: "sm" } satisfies ActionProps
 ```
 
 Run `npm run consumer` to compile the standalone TSX fixture against packed releases with React 18 and 19. The fixture checks event and callback inference and rejects invalid variants and numeric record ids.
+
+## Cloudflare preview URLs
+
+Workers Builds is connected to the `destiny` Worker. Keep non-production branch builds enabled with `npm run build` as the build command and `npx wrangler versions upload` as the non-production deploy command. Cloudflare reports the preview in its GitHub check. Append `#Components` to open the catalog. Preview URLs may be publicly accessible unless protected by Cloudflare Access.
+
+For a manual preview, authenticate Wrangler with the Destiny account and run `npm run preview:upload`. For a local check, use `npm run preview:local`. Both build the static gallery in `site/`. The npm library remains in `dist/`. Version uploads do not promote a build to production or publish the package.
