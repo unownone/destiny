@@ -2,6 +2,32 @@
 
 A shared React library and local reference for Resume AI and JobOS. Start with [the design decisions](DESIGN.md), then try the examples. See [adoption](MIGRATION.md) and [verification](VERIFICATION.md).
 
+## Component catalog
+
+Browse the [66 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
+
+Text inputs and textareas use a single two-pixel stroke within the field bounds on focus. An invalid control keeps its error color. Forced-color mode uses the system highlight. Pair errors with visible text linked via aria-describedby.
+
+For a partial migration, mount overlays in the themed subtree. Pass the wrapper DOM element to `DestinyPortalProvider` as its `value` once mounted. SheetContent also accepts an explicit container. When body carries the destiny class, the default portal destination already inherits the theme.
+
+```tsx
+import { useState } from "react"
+import { DestinyPortalProvider, MultiSelect } from "@unownone/destiny"
+
+export function Locations() {
+  const [root, setRoot] = useState<HTMLDivElement | null>(null)
+  const [cities, setCities] = useState<string[]>([])
+  return <div className="destiny" ref={setRoot}>
+    {root && <DestinyPortalProvider value={root}>
+      <MultiSelect label="Offices" options={["Berlin", "Tokyo"]}
+        value={cities} onChange={setCities} />
+    </DestinyPortalProvider>}
+  </div>
+}
+```
+
+Use FileDropzone for local file selection. Consumers own validation and upload. DataTable uses a stable row key and optional per-column comparators for client sorting. Use BarChart for simple magnitudes. Mount one Toaster inside the themed wrapper for toast notifications.
+
 ## Run locally
 
 Use Node 24 and npm 11. From a clone, run `npm ci` and `npm run dev`. Open the URL Vite prints. Use Foundations to copy colors, Components to try keyboard controls, Resume AI to edit a session-only draft and JobOS to search and select sample records. Examples use fictional data without product APIs.

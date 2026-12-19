@@ -8,7 +8,7 @@ Source audit against the local checkouts. These observations describe code, with
 | Resume AI a98a947, src/index.css and components.json | React 19, Tailwind 4, Radix, shadcn New York, CSS variables. Syne and Instrument Sans, gold #e8c572 on #07070d, 8 px radius. | Replace the chrome incrementally. Keep document typography and export rendering independent. |
 | JobOS ebfa392, DESIGN.md and web/src/styles.css | React 18.3, hand-written CSS, no matching shadcn directory. Navy console, amber stitching, Big Shoulders Display and Red Hat Text. | Keep compact rows, dark default and amber for time-sensitive signals. Use blue for shared actions and focus. Keep identity illustrations outside controls. |
 
-Resume AI has 14 shadcn modules. Destiny adapts button, badge, input, textarea, alert, sheet and tabs plus cn. Card, empty, progress, scroll-area, separator, skeleton and tooltip remain local until a pilot demonstrates shared demand. Sheet uses Radix Dialog. RecordList composes buttons with controlled selection. A versioned ESM package with precompiled scoped CSS keeps one source of truth and avoids requiring Tailwind in JobOS. A copy-based registry would leave two separate update paths.
+Resume AI has 14 shadcn modules. Destiny adapts button, badge, input, textarea, alert, sheet and tabs plus cn. The expanded [component inventory](COMPONENTS.md) includes the remaining seven families and additional New York v4 primitives. The gallery groups the examples by task. Sheet uses Radix Dialog. RecordList composes buttons with controlled selection. A versioned ESM package with precompiled scoped CSS keeps one source of truth and avoids requiring Tailwind in JobOS. A copy-based registry would leave two separate update paths.
 
 ## Visual rules
 
