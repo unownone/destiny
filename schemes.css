@@ -1,0 +1,100 @@
+:scope {
+  --background: #faf8f1;
+  --foreground: #191a1d;
+  --primary: #184de7;
+  --primary-foreground: #fff;
+  --muted-foreground: #53545a;
+  --secondary: #ebe9e2;
+  --border: #191a1d33;
+  --input: #777675;
+  --destructive: #b42318;
+  --signal: #854700;
+  --radius: 4px;
+  --display-face: Arial, sans-serif;
+  --highlight: #dbe3ff;
+}
+:scope.dark {
+  color-scheme: dark;
+  --background: #15171c;
+  --foreground: #faf8f1;
+  --primary: #8faeff;
+  --primary-foreground: #15171c;
+  --muted-foreground: #c2c5ce;
+  --secondary: #292c33;
+  --border: #ffffff44;
+  --input: #989daa;
+  --destructive: #ff9991;
+  --signal: #ffbc54;
+  --highlight: #303d62;
+}
+:scope[data-scheme="grove"] {
+  --radius: 10px;
+  --display-face: Georgia, serif;
+  --background: #f6faf5;
+  --foreground: #102f2a;
+  --primary: #006653;
+  --primary-foreground: #ffffff;
+  --muted-foreground: #46635a;
+  --secondary: #e0eee5;
+  --border: #184f4138;
+  --input: #54776a;
+  --destructive: #b32c24;
+  --signal: #894005;
+  --highlight: #bcebd4;
+}
+:scope[data-scheme="grove"].dark {
+  --background: #0c201e;
+  --foreground: #e5faf1;
+  --primary: #70e5bb;
+  --primary-foreground: #092a21;
+  --muted-foreground: #a5c8bb;
+  --secondary: #183631;
+  --border: #95ebcc47;
+  --input: #85ac9e;
+  --destructive: #ff9991;
+  --signal: #ffc579;
+  --highlight: #204e40;
+}
+:scope[data-scheme="orchid"] {
+  --radius: 6px;
+  --display-face: Georgia, serif;
+  --background: #fff7f2;
+  --foreground: #321d37;
+  --primary: #802b72;
+  --primary-foreground: #ffffff;
+  --muted-foreground: #705369;
+  --secondary: #f3e4ee;
+  --border: #62225240;
+  --input: #926182;
+  --destructive: #ae2238;
+  --signal: #804010;
+  --highlight: #f9d4b6;
+}
+:scope[data-scheme="orchid"].dark {
+  --background: #23172b;
+  --foreground: #fff2ec;
+  --primary: #ffa980;
+  --primary-foreground: #34182b;
+  --muted-foreground: #dabbd1;
+  --secondary: #39243e;
+  --border: #f6abd74a;
+  --input: #c392b6;
+  --destructive: #ff939c;
+  --signal: #f5d073;
+  --highlight: #5e3450;
+}
+:scope {
+  --selection: color-mix(in srgb, var(--primary) 10%, var(--background));
+  --elevation: 0 16px 44px color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+:scope.dark { --elevation: 0 18px 52px #0006; }
+.destiny-scheme {
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font: 600 14px/1.4 system-ui, sans-serif;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.destiny-scheme:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }

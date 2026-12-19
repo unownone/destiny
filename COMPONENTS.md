@@ -174,3 +174,4 @@
 | [tooltip](ui/tooltip.tsx) | `Tooltip`, `TooltipTrigger`, `TooltipContent`, `TooltipProvider` |
 | [portal](ui/portal.tsx) | `useDestinyPortal`, `DestinyPortalProvider` |
 | [patterns](ui/patterns.tsx) | `MultiSelect`, `DatePicker`, `FileDropzone`, `BarChart`, `DataTable`, `PasswordInput` |
+| [scheme](ui/scheme.tsx) | `SchemePicker`, `AppearancePanel`, `schemes`, `Scheme`, `Appearance` |

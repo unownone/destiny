@@ -292,3 +292,25 @@ textarea {
   background: var(--primary);
   mask: url("/destiny.svg") center / contain no-repeat;
 }
+.hero h1, .portfolio-demo h2 { font-family: var(--display-face); }
+.scheme-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.scheme-row span {
+  flex: 1;
+  height: 12px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--primary) 30%, var(--highlight) 30% 60%, var(--secondary) 60% 85%, var(--foreground) 85%);
+}
+.portfolio-demo { background: var(--secondary); padding-inline: 5%; }
+.portfolio-demo h2 { font-size: clamp(42px, 7vw, 90px); margin: 20px 0; }
+.portfolio-demo a { display: inline-block; padding: 12px 20px; margin-top: 24px; background: var(--primary); color: var(--primary-foreground); border-radius: var(--radius); }
+@media (max-width: 940px) {
+  header { flex-wrap: wrap; gap: 12px; }
+  header nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+}

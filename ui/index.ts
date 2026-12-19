@@ -60,3 +60,4 @@ export * from "./toggle.js";
 export * from "./tooltip.js";
 export * from "./portal.js";
 export * from "./patterns.js";
+export * from "./scheme.js";

@@ -23,7 +23,7 @@ try {
   for (const width of [1280, 360]) {
     await page.setViewportSize({ width, height: 900 });
     for (const mode of ["light", "dark"]) {
-      for (const name of ["Foundations", "Components", "Resume AI", "JobOS"]) {
+      for (const name of ["Foundations", "Components", "Resume AI", "JobOS", "Portfolio"]) {
         await page.locator("nav").getByText(name).click();
         await page.locator("h1", { hasText: name }).waitFor();
         assert(
@@ -92,9 +92,9 @@ try {
   await key("Escape");
   await page.getByText("Berlin, London").waitFor();
   await filter.fill("combobox");
-  await page.getByRole("combobox").fill("tok");
+  await page.locator("input[role=combobox]").fill("tok");
   await page.getByRole("option", { name: "Tokyo" }).click();
-  assert.equal(await page.getByRole("combobox").inputValue(), "Tokyo");
+  assert.equal(await page.locator("input[role=combobox]").inputValue(), "Tokyo");
   await filter.fill("data table");
   await click("Roles");
   assert.equal(

@@ -32,7 +32,7 @@ Use FileDropzone for local file selection. Consumers own validation and upload. 
 
 Use Node 24 and npm 11. From a clone, run `npm ci` and `npm run dev`. Open the URL Vite prints. Use Foundations to copy colors, Components to try keyboard controls, Resume AI to edit a session-only draft and JobOS to search and select sample records. Examples use fictional data without product APIs.
 
-Edit components in `ui/` and semantic colors in `tokens.css`. Restart dev after changing utility classes or tokens to regenerate CSS. Gallery-only rules belong in `gallery.css`. Run `npm run build` for the ESM library, declarations and static gallery, then `npm test` and `npm run consumer`.
+Edit components in `ui/` and semantic colors in `schemes.css`. Restart dev after changing utility classes or tokens to regenerate CSS. Gallery-only rules belong in `gallery.css`. Run `npm run build` for the ESM library, declarations and static gallery, then `npm test` and `npm run consumer`.
 
 ## Install from GitHub Packages
 
@@ -122,3 +122,11 @@ Run `npm run consumer` to compile the standalone TSX fixture against packed rele
 Workers Builds is connected to the `destiny` Worker. Keep non-production branch builds enabled with `npm run build` as the build command and `npx wrangler preview` as the non-production deploy command. Cloudflare reports the preview in its GitHub check. Append `#Components` to open the catalog. Preview URLs may be publicly accessible unless protected by Cloudflare Access.
 
 For a manual preview, authenticate Wrangler with the Destiny account and run `npm run preview:upload`. For a local check, use `npm run preview:local`. Both build the static gallery in `site/`. The npm library remains in `dist/`. Branch previews do not promote a build to production or publish the package.
+
+## Adaptive themes
+
+Set `data-scheme="grove"`, `"orchid"` or `"paper"` on the same element as `.destiny`. Toggle `.dark` independently. Paper is the fallback. Import `SchemePicker` and pass a controlled `value` and `onChange`. Consumers own persistence. The gallery previews every page with the same selector.
+
+Edit `schemes.css` for palettes, display faces, corner radii and elevation. The React bundle includes these through tokens.css. The portfolio vendors schemes.css directly, with data-scheme and dark on the document root. Update its copy when releasing changes.
+
+Use the controlled `AppearancePanel` in settings. Pass `value`, `defaults`, the resolved `dark` boolean and `onChange`. The host applies density to workspace spacing and resolves system mode with matchMedia.

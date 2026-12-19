@@ -1,3 +1,4 @@
+import { SchemePicker, type Scheme } from "./ui";
 import { Components } from "./catalog";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -13,12 +14,13 @@ import { Button, Input, Textarea, Badge, RecordList } from "./ui";
 import "./dist/style.css";
 import "./gallery.css";
 
-const pages = ["Foundations", "Components", "Resume AI", "JobOS"];
+const pages = ["Foundations", "Components", "Resume AI", "JobOS", "Portfolio"];
 const intro = [
   "The visual language behind our products.",
   "Reusable parts, built on shadcn/ui.",
   "Edit a profile and review the live draft.",
   "Track applications and their next steps.",
+  "See how the same palette works on a personal site.",
 ];
 function Orbit() {
   return (
@@ -65,7 +67,7 @@ function Section({
 const colors = [
   ["Paper", "background"],
   ["Ink", "foreground"],
-  ["Blue", "primary"],
+  ["Primary", "primary"],
   ["Muted", "muted-foreground"],
   ["Signal", "signal"],
 ];
@@ -255,6 +257,7 @@ function Board() {
   );
 }
 function App() {
+  const [scheme, setScheme] = useState<Scheme>("paper");
   const [dark, theme] = useState(document.body.classList.contains("dark"));
   const [page, P] = useState(
     Math.max(0, pages.indexOf(decodeURIComponent(location.hash.slice(1)))),
@@ -297,7 +300,7 @@ function App() {
       <main>
         <div className="hero">
           <div>
-            <small>Design system &nbsp; / &nbsp; v1.0</small>
+            <small>Design system &nbsp; / &nbsp; v1.2</small>
             <h1>
               {pages[page]}
               <span>.</span>
@@ -306,11 +309,24 @@ function App() {
           </div>
           <Orbit />
         </div>
+        <label className="scheme-row">Color scheme
+          <SchemePicker value={scheme} onChange={next => {
+            document.body.dataset.scheme = next;
+            setScheme(next);
+          }} />
+          <span aria-hidden="true" />
+        </label>
         {[
           <Foundations dark={dark} />,
           page === 1 ? <Components /> : null,
           <Resume />,
           <Board />,
+          <section className="portfolio-demo">
+            <small>Selected work / 01</small>
+            <h2>Resume AI</h2>
+            <p>Write, tailor and publish a résumé from one workspace.</p>
+            <a href="https://ikr.one/#work">Explore Imon’s work ↗</a>
+          </section>,
         ].map((x, i) => (
           <div key={i} hidden={i !== page}>
             {x}

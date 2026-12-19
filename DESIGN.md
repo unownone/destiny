@@ -17,3 +17,11 @@ Resume AI has 14 shadcn modules. Destiny adapts button, badge, input, textarea, 
 - Divide sections with a single ink rule. Use low-opacity lines inside groups, stronger input boundaries, 4 px control corners and 8/16/32 px gaps. Prefer inline feedback. Reserve elevation for overlays.
 - The portfolio uses 200–350 ms transforms and a five-second decorative loop. Product controls use brief color changes and no continuous motion. Honor reduced motion. A static line drawing carries the expressive detail in the gallery.
 - Resume AI pairs comfortable labeled fields with a live preview. JobOS keeps status and selection visible in compact rows. Stack both at narrow widths. The examples demonstrate hierarchy, not a proposed replacement for domain logic.
+
+## Adaptive schemes in 1.2
+
+The portfolio now consumes the shared stylesheet. Paper preserves the original visual rules above. Grove uses cool off-white surfaces, jade actions and 10px corners for Resume AI. Orchid pairs warm paper with plum actions, switching to peach on aubergine in dark mode. The serif display face is reserved for titles. Component structure, labels, keyboard behavior and spacing stay stable.
+
+[shadcn/ui's site CSS](https://github.com/shadcn-ui/ui/blob/main/apps/v4/app/globals.css) maps visual roles to properties and separates dark mode. [Radix Colors](https://github.com/radix-ui/colors/blob/main/src/light.ts) separates jade and plum solid fills from stronger text steps. Destiny uses custom darkened light-mode actions for readable text on tinted surfaces.
+
+For editing, keep the draft and preview together, show save state in the header and put appearance in navigation. Keep job tailoring and export in the document workflow. Changing workspace appearance must never edit the document.
