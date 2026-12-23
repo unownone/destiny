@@ -1,5 +1,6 @@
 import { SchemePicker, type Scheme } from "./ui";
 import { Components } from "./catalog";
+import { IconsGallery } from "./icons-gallery";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -14,10 +15,18 @@ import { Button, Label, Input, Textarea, Badge, RecordList } from "./ui";
 import "./dist/style.css";
 import "./gallery.css";
 
-const pages = ["Foundations", "Components", "Resume AI", "JobOS", "Portfolio"];
+const pages = [
+  "Foundations",
+  "Components",
+  "Icons",
+  "Resume AI",
+  "JobOS",
+  "Portfolio",
+];
 const intro = [
   "The visual language behind our products.",
   "Reusable parts, built on shadcn/ui.",
+  "Product and brand marks for every consuming app.",
   "Edit a profile and review the live draft.",
   "Track applications and their next steps.",
   "See how the same palette works on a personal site.",
@@ -321,6 +330,7 @@ function App() {
         {[
           <Foundations dark={dark} />,
           page === 1 ? <Components /> : null,
+          page === 2 ? <IconsGallery /> : null,
           <Resume />,
           <Board />,
           <section className="portfolio-demo">

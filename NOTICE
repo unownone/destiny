@@ -64,3 +64,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 Additional UI modules adapted from shadcn-ui/ui, New York v4 at b37b8de (MIT above).
+Brand marks in ui/icons.tsx include paths from Simple Icons (CC0-1.0). Trademarks remain with their owners and are used only to identify those products.

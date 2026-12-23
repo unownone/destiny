@@ -86,5 +86,23 @@
 :scope {
   --selection: color-mix(in srgb, var(--primary) 10%, var(--background));
   --elevation: 0 16px 44px color-mix(in srgb, var(--foreground) 14%, transparent);
+  --motion-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-crisp: cubic-bezier(0.2, 0, 0, 1);
+  --motion-duration-hover: 180ms;
+  --motion-duration-press: 90ms;
+  --motion-duration-slide: 420ms;
+  --motion-duration-thumb: 450ms;
+  --motion-thumb-zoom: 1.045;
+  --motion-arrow-shift: 2px;
 }
 :scope.dark { --elevation: 0 18px 52px #0006; }
+@media (prefers-reduced-motion: reduce) {
+  :scope {
+    --motion-duration-hover: 0ms;
+    --motion-duration-press: 0ms;
+    --motion-duration-slide: 0ms;
+    --motion-duration-thumb: 0ms;
+    --motion-thumb-zoom: 1;
+    --motion-arrow-shift: 0px;
+  }
+}

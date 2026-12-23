@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "noEmit": true },
-  "include": ["gallery.tsx", "ui"]
+  "include": ["gallery.tsx", "icons-gallery.tsx", "ui"]
 }

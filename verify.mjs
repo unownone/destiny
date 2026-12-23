@@ -26,7 +26,7 @@ try {
   for (const width of [1280, 360]) {
     await page.setViewportSize({ width, height: 900 });
     for (const mode of ["light", "dark"]) {
-      for (const name of ["Foundations", "Components", "Resume AI", "JobOS", "Portfolio"]) {
+      for (const name of ["Foundations", "Components", "Icons", "Resume AI", "JobOS", "Portfolio"]) {
         await page.locator("nav").getByText(name).click();
         await page.locator("h1", { hasText: name }).waitFor();
         assert(
@@ -86,7 +86,7 @@ try {
   await click("Components");
   const filter = page.getByRole("searchbox", { name: "Search components" });
   await filter.waitFor();
-  assert.equal(await page.locator("[data-demo]").count(), 66);
+  assert.equal(await page.locator("[data-demo]").count(), 69);
   await filter.fill("multi select");
   await page.locator("[data-demo=Button]").waitFor({ state: "detached" });
   assert.equal(await page.locator("[data-demo]").count(), 1);
@@ -126,6 +126,12 @@ try {
   await click("Summary");
   await key("ArrowRight");
   await page.getByText("Version 1 saved").waitFor();
+  await click("Icons");
+  await page.getByLabel("Search icons").fill("cursor");
+  await page.getByRole("button", { name: /Copy <CursorIcon/ }).waitFor();
+  await page.getByRole("button", { name: "32px" }).click();
+  await page.getByRole("button", { name: "Copy <CursorIcon size={32} />" }).click();
+  await page.getByText("Copied <CursorIcon size={32} />").waitFor();
   await click("Resume AI");
   await page.getByLabel("Full name").fill("Sam Green");
   await page.getByText("Sam Green").waitFor();

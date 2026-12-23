@@ -12,7 +12,7 @@
     "prepack": "npm run lib",
     "preview:upload": "npm run build && wrangler preview",
     "preview:local": "npm run build && wrangler dev --local",
-    "audit:destiny": "node audit-ui.mjs catalog.tsx gallery.tsx index.html",
+    "audit:destiny": "node audit-ui.mjs catalog.tsx gallery.tsx icons-gallery.tsx index.html",
     "prebuild": "npm run audit:destiny"
   },
   "repository": {

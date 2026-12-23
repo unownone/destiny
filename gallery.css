@@ -288,6 +288,88 @@ textarea {
   max-width: 100%;
   --cell-size: min(2rem, 10vw);
 }
+.specimen[data-demo="EditorialShowcase"],
+.specimen[data-demo="Icons"] {
+  grid-column: 1 / -1;
+}
+.icons-page {
+  border-top: 1px solid;
+  padding: 8px 0 28px;
+}
+.icons-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.icons-toolbar input {
+  max-width: 420px;
+}
+.icons-toolbar output {
+  font: 13px var(--ui-face);
+  color: var(--muted-foreground);
+}
+.icons-filters,
+.icons-sizes {
+  gap: 6px;
+  margin: 0 0 18px;
+}
+.icons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+}
+.icon-tile[data-slot="button"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 148px;
+  padding: 16px 10px;
+  white-space: normal;
+  text-align: center;
+}
+.icon-tile strong {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.icon-tile code,
+.icon-tile small,
+.icons-page p code {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.icon-scale {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.icon-scale-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.icon-scale-row span {
+  width: 10rem;
+  font-size: 13px;
+  font-weight: 700;
+}
+.icon-scale-row[data-tone="primary"] { color: var(--primary); }
+.icon-scale-row[data-tone="muted-foreground"] { color: var(--muted-foreground); }
 .destiny-mark {
   width: 39px;
   height: 39px;

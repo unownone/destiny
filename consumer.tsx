@@ -25,7 +25,12 @@ import {
   MultiSelect,
   DataTable,
   DatePicker,
+  EditorialShowcase,
+  ProductIcon,
+  BrandIcon,
+  GitHubIcon,
 } from "@unownone/destiny";
+import type { BrandIconName, ProductIconName } from "@unownone/destiny";
 <Checkbox onCheckedChange={(value) => value === "indeterminate"} />;
 <MultiSelect
   label="City"
@@ -40,3 +45,19 @@ import {
   rowKey={(row) => row.id}
   columns={[{ label: "Name", render: (row) => row.id }]}
 />;
+const product: ProductIconName = "jobos";
+const brand: BrandIconName = "github";
+<ProductIcon name={product} />;
+<BrandIcon name={brand} />;
+<GitHubIcon size={16} />;
+<EditorialShowcase
+  eyebrow="Products"
+  title="Explore products"
+  subtitle="Shared editorial cards."
+  label="Products"
+  items={[]}
+/>;
+// @ts-expect-error Unknown product icon names must fail.
+<ProductIcon name="unknown" />;
+// @ts-expect-error Unknown brand icon names must fail.
+<BrandIcon name="unknown" />;
