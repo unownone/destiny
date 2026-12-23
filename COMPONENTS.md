@@ -1,6 +1,6 @@
 # Destiny component inventory
 
-69 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
+78 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
 
 ## Actions
 
@@ -111,6 +111,20 @@
 | `Carousel` | Swipe or use the controls. |
 | `DirectionProvider` | Right-to-left control order. |
 
+## Product motion
+
+| Component | Usage |
+| --- | --- |
+| `StatusPill` | Semantic status with a live pulse, always paired with words. |
+| `Reveal` | Scroll-in entrance that stays still under reduced motion. |
+| `AnimatedCounter` | Count up to a metric when the number enters view. |
+| `Bento` | Responsive feature grid with counters and hover rise. |
+| `LoopStrip` | Numbered product loop with an active step and filling connectors. |
+| `FlowPipeline` | MCP clients wired into a hub and worker lanes. Grove light and dark. |
+| `SieveStack` | Listings pass named gates. Drops keep a reason; fits light up. |
+| `QueueLease` | Workers claim a time-boxed lease. The next worker takes the next open item. |
+| `StageBoard` | A job moves across stages while a blocked card keeps its reason. |
+
 ## Complete public API by source module
 
 | Module | Exports |
@@ -180,3 +194,13 @@
 | [scheme](ui/scheme.tsx) | `SchemePicker`, `AppearancePanel`, `schemes`, `Scheme`, `Appearance` |
 | [editorial](ui/editorial.tsx) | `EditorialCard`, `EditorialShowcase`, `EditorialItem` |
 | [icons](ui/icons.tsx) | `IkrOneIcon`, `JobOSIcon`, `ResumeAIIcon`, `ProsumeIcon`, `HireACatIcon`, `CodexIcon`, `LevelrailIcon`, `GitHubIcon`, `LinkedInIcon`, `XIcon`, `InstagramIcon`, `MediumIcon`, `HashnodeIcon`, `DevToIcon`, `SubstackIcon`, `CursorIcon`, `GoogleIcon`, `GeminiIcon`, `OpenAIIcon`, `AnthropicIcon`, `ClaudeIcon`, `CloudflareIcon`, `OracleIcon`, `DockerIcon`, `PostgresIcon`, `NeonIcon`, `LinearIcon`, `VercelIcon`, `NextJsIcon`, `AstroIcon`, `TypeScriptIcon`, `ReactIcon`, `ProductIcon`, `BrandIcon`, `IconProps`, `productIconNames`, `ProductIconName`, `brandIconNames`, `BrandIconName` |
+| [motion](ui/motion.tsx) | `usePrefersReducedMotion`, `useTicker`, `formatLease`, `PlaybackControls` |
+| [status-pill](ui/status-pill.tsx) | `StatusPillTone`, `StatusPill`, `statusPillVariants` |
+| [reveal](ui/reveal.tsx) | `Reveal` |
+| [animated-counter](ui/animated-counter.tsx) | `AnimatedCounter` |
+| [bento](ui/bento.tsx) | `Bento`, `BentoItem`, `BentoTitle`, `BentoDescription` |
+| [loop-strip](ui/loop-strip.tsx) | `LoopStep`, `LoopStrip` |
+| [flow-pipeline](ui/flow-pipeline.tsx) | `FlowPipelineNode`, `FlowPipeline` |
+| [sieve-stack](ui/sieve-stack.tsx) | `SieveItem`, `SieveGate`, `SieveStack` |
+| [queue-lease](ui/queue-lease.tsx) | `QueueWorker`, `QueueLeaseItem`, `LeaseTimer`, `QueueLease` |
+| [stage-board](ui/stage-board.tsx) | `StageColumn`, `StageCard`, `StageBoard` |
