@@ -241,7 +241,7 @@ function StatusPillDemo() {
 }
 function RevealDemo() {
   return (
-    <div className="row">
+    <div className="destiny-reveal-demo">
       <D.Reveal>
         <D.Card>
           <D.CardHeader>
@@ -268,7 +268,7 @@ function RevealDemo() {
 }
 function CounterDemo() {
   return (
-    <div className="row">
+    <div className="destiny-counter-demo">
       <div>
         <D.AnimatedCounter value={5} label="MCP clients" />
         <p>MCP clients named in the Hub connection guide</p>

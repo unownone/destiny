@@ -680,6 +680,8 @@ button:enabled {
   );
 }
 .destiny-reveal {
+  min-width: 0;
+  max-width: 100%;
   opacity: 0;
   transform: translateY(12px);
   transition:
@@ -1252,6 +1254,9 @@ button:enabled {
   }
 }
 @media (max-width: 560px) {
+  .destiny-loop-list {
+    grid-template-columns: 1fr;
+  }
   .destiny-bento,
   .destiny-bento[data-columns="2"],
   .destiny-bento[data-columns="3"],

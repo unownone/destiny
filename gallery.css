@@ -410,6 +410,31 @@ textarea {
   background: var(--background);
   color: var(--foreground);
 }
+.destiny-reveal-demo,
+.destiny-counter-demo {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.destiny-reveal-demo .destiny-reveal,
+.destiny-reveal-demo [data-slot="card"],
+.destiny-reveal-demo [data-slot="card-header"],
+.destiny-reveal-demo [data-slot="card-title"],
+.destiny-reveal-demo [data-slot="card-description"],
+.destiny-counter-demo > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.destiny-reveal-demo [data-slot="card-title"],
+.destiny-reveal-demo [data-slot="card-description"] {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 641px) {
+  .destiny-reveal-demo,
+  .destiny-counter-demo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .portfolio-demo { background: var(--secondary); padding-inline: 5%; }
 .portfolio-demo h2 { font-size: clamp(42px, 7vw, 90px); margin: 20px 0; }
 .portfolio-demo a { display: inline-block; padding: 12px 20px; margin-top: 24px; background: var(--primary); color: var(--primary-foreground); border-radius: var(--radius); }
