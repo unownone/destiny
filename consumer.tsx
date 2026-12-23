@@ -61,3 +61,45 @@ const brand: BrandIconName = "github";
 <ProductIcon name="unknown" />;
 // @ts-expect-error Unknown brand icon names must fail.
 <BrandIcon name="unknown" />;
+
+import {
+  StatusPill,
+  Reveal,
+  AnimatedCounter,
+  Bento,
+  BentoItem,
+  LoopStrip,
+  FlowPipeline,
+  SieveStack,
+  QueueLease,
+  LeaseTimer,
+  StageBoard,
+} from "@unownone/destiny";
+<StatusPill tone="claim" pulse>
+  Claimed · 04:12
+</StatusPill>;
+<Reveal>Ready</Reveal>;
+<AnimatedCounter value={5} label="MCP clients" />;
+<Bento>
+  <BentoItem span={2}>Bring any agent</BentoItem>
+</Bento>;
+<LoopStrip
+  label="Loop"
+  steps={[{ id: "find", label: "Find" }]}
+/>;
+<FlowPipeline
+  label="Pipeline"
+  sources={[{ id: "claude", label: "Claude" }]}
+  hub={{ id: "hub", label: "Hub" }}
+  lanes={[{ id: "apply", label: "Apply" }]}
+/>;
+<SieveStack
+  label="Sieve"
+  items={[]}
+  gates={[{ id: "profile", label: "Profile" }]}
+/>;
+<LeaseTimer remainingMs={252000} totalMs={300000} />;
+<QueueLease label="Queue" workers={[]} items={[]} log={[]} />;
+<StageBoard label="Stages" stages={[]} cards={[]} />;
+// @ts-expect-error Unknown status pill tones must fail.
+<StatusPill tone="unknown">nope</StatusPill>;

@@ -86,7 +86,7 @@ try {
   await click("Components");
   const filter = page.getByRole("searchbox", { name: "Search components" });
   await filter.waitFor();
-  assert.equal(await page.locator("[data-demo]").count(), 69);
+  assert.equal(await page.locator("[data-demo]").count(), 78);
   await filter.fill("multi select");
   await page.locator("[data-demo=Button]").waitFor({ state: "detached" });
   assert.equal(await page.locator("[data-demo]").count(), 1);

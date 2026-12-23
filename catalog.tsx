@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import * as D from "./ui";
 import { Search, Plus, ArrowUpRight, Paperclip, Star } from "lucide-react";
@@ -191,6 +191,501 @@ function IconGallery() {
         </div>
       ))}
     </div>
+  );
+}
+function GroveScene({ children }: { children: ReactNode }) {
+  const [dark, setDark] = useState(false);
+  return (
+    <div
+      className={"destiny destiny-jobos-scene" + (dark ? " dark" : "")}
+      data-scheme="grove"
+    >
+      <div className="row">
+        <D.Button
+          type="button"
+          size="sm"
+          variant="outline"
+          aria-pressed={!dark}
+          onClick={() => setDark(false)}
+        >
+          Grove light
+        </D.Button>
+        <D.Button
+          type="button"
+          size="sm"
+          variant="outline"
+          aria-pressed={dark}
+          onClick={() => setDark(true)}
+        >
+          Grove dark
+        </D.Button>
+      </div>
+      {children}
+    </div>
+  );
+}
+function StatusPillDemo() {
+  return (
+    <div className="row">
+      <D.StatusPill tone="accent" pulse>
+        shortlisted
+      </D.StatusPill>
+      <D.StatusPill tone="claim" pulse>
+        Claimed · 04:12
+      </D.StatusPill>
+      <D.StatusPill tone="blocked">apply_blocked</D.StatusPill>
+      <D.StatusPill tone="dropped">duplicate · skip-list</D.StatusPill>
+      <D.StatusPill>unclaimed</D.StatusPill>
+    </div>
+  );
+}
+function RevealDemo() {
+  return (
+    <div className="row">
+      <D.Reveal>
+        <D.Card>
+          <D.CardHeader>
+            <D.CardTitle>Scattered sheets</D.CardTitle>
+            <D.CardDescription>
+              Follow-ups slip when the hunt lives in too many places.
+            </D.CardDescription>
+          </D.CardHeader>
+        </D.Card>
+      </D.Reveal>
+      <D.Reveal delay={120}>
+        <D.Card>
+          <D.CardHeader>
+            <D.CardTitle>One board</D.CardTitle>
+            <D.CardDescription>
+              Reveal settles content into place, and stays still when reduced
+              motion is on.
+            </D.CardDescription>
+          </D.CardHeader>
+        </D.Card>
+      </D.Reveal>
+    </div>
+  );
+}
+function CounterDemo() {
+  return (
+    <div className="row">
+      <div>
+        <D.AnimatedCounter value={5} label="MCP clients" />
+        <p>MCP clients named in the Hub connection guide</p>
+      </div>
+      <div>
+        <D.AnimatedCounter value={3} label="job lanes" />
+        <p>Discovery, Apply, Outreach</p>
+      </div>
+    </div>
+  );
+}
+function BentoDemo() {
+  return (
+    <D.Bento>
+      <D.BentoItem span={2}>
+        <D.BentoTitle>Bring any agent</D.BentoTitle>
+        <D.BentoDescription>
+          Connect any MCP client at /mcp. Each client takes a Hub role and reads
+          Hub skills instead of guessing.
+        </D.BentoDescription>
+      </D.BentoItem>
+      <D.BentoItem>
+        <D.AnimatedCounter value={5} label="MCP clients" />
+        <D.BentoDescription>
+          MCP clients named in the Hub connection guide
+        </D.BentoDescription>
+      </D.BentoItem>
+      <D.BentoItem>
+        <D.AnimatedCounter value={3} label="job lanes" />
+        <D.BentoDescription>
+          job lanes: Discovery, Apply, Outreach
+        </D.BentoDescription>
+      </D.BentoItem>
+      <D.BentoItem>
+        <D.BentoTitle>Your knowledge base</D.BentoTitle>
+        <D.BentoDescription>
+          Profile plus Hub memory, read by every worker.
+        </D.BentoDescription>
+      </D.BentoItem>
+      <D.BentoItem>
+        <D.BentoTitle>Smart queue</D.BentoTitle>
+        <D.BentoDescription>
+          Time-boxed claims, one owner per item.
+        </D.BentoDescription>
+      </D.BentoItem>
+      <D.BentoItem span={2}>
+        <D.BentoTitle>Stage flow</D.BentoTitle>
+        <D.BentoDescription>
+          Every job on one status line, blocked roles kept visible with the
+          reason.
+        </D.BentoDescription>
+      </D.BentoItem>
+    </D.Bento>
+  );
+}
+function LoopDemo() {
+  return (
+    <D.LoopStrip
+      label="jobOS loop"
+      autoPlay
+      steps={[
+        { id: "find", label: "Find", detail: "score · packet" },
+        { id: "apply", label: "Apply", detail: "submit · proof" },
+        { id: "follow", label: "Follow up", detail: "email · LinkedIn" },
+        { id: "hub", label: "Hub", detail: "one record" },
+      ]}
+    />
+  );
+}
+const pipelineSources: D.FlowPipelineNode[] = [
+  {
+    id: "chatgpt",
+    label: "ChatGPT",
+    icon: <D.BrandIcon name="openai" size={16} />,
+  },
+  {
+    id: "claude",
+    label: "Claude",
+    icon: <D.BrandIcon name="claude" size={16} />,
+  },
+  {
+    id: "cursor",
+    label: "Cursor",
+    icon: <D.BrandIcon name="cursor" size={16} />,
+  },
+  {
+    id: "codex",
+    label: "Codex",
+    icon: <D.BrandIcon name="codex" size={16} />,
+  },
+  { id: "grok", label: "Grok Bot" },
+];
+const pipelineLanes: D.FlowPipelineNode[] = [
+  { id: "discovery", label: "Discovery", detail: "find · score · packet" },
+  { id: "apply", label: "Apply", detail: "packet · submit · proof" },
+  { id: "outreach", label: "Outreach", detail: "email + PDF · LinkedIn" },
+];
+function PipelineDemo() {
+  return (
+    <GroveScene>
+      <D.FlowPipeline
+        label="MCP harness pipeline"
+        caption="/mcp · OAuth. Any MCP client connects to the jobOS Hub, which routes work to Discovery, Apply and Outreach."
+        sources={pipelineSources}
+        hub={{
+          id: "hub",
+          label: "jobOS Hub",
+          detail: "one record · queue · memory",
+          icon: <D.JobOSIcon size={22} />,
+        }}
+        lanes={pipelineLanes}
+      />
+    </GroveScene>
+  );
+}
+const sieveItems: D.SieveItem[] = [
+  {
+    id: "northwind",
+    title: "Northwind",
+    meta: "Backend Engineer · Bengaluru",
+    verdict: "fit",
+    reason: "packet ready",
+    score: 5,
+  },
+  {
+    id: "harborsys",
+    title: "HarborSys",
+    meta: "Backend Engineer (Go) · Remote, India",
+    verdict: "fit",
+    reason: "packet ready",
+    score: 4,
+  },
+  {
+    id: "dup",
+    title: "Northwind",
+    meta: "Backend Engineer · Bengaluru",
+    verdict: "drop",
+    reason: "duplicate · skip-list",
+  },
+  {
+    id: "atlas",
+    title: "AtlasLab",
+    meta: "Senior Software Engineer · US onsite",
+    verdict: "drop",
+    reason: "outside locations",
+  },
+  {
+    id: "infra",
+    title: "ExampleInfra",
+    meta: "Platform Engineer · Remote",
+    verdict: "fit",
+    reason: "packet ready",
+    score: 4,
+  },
+  {
+    id: "cedar",
+    title: "CedarWorks",
+    meta: "Staff Backend · Hyderabad",
+    verdict: "drop",
+    reason: "Staff stretch",
+  },
+  {
+    id: "mail",
+    title: "MailCo",
+    meta: "Apply by email · Remote",
+    verdict: "drop",
+    reason: "no live ATS URL",
+  },
+  {
+    id: "demo",
+    title: "DemoCo",
+    meta: "Backend Engineer, Distributed Systems · Pune",
+    verdict: "fit",
+    reason: "packet ready",
+    score: 5,
+  },
+];
+function SieveDemo() {
+  return (
+    <GroveScene>
+      <D.SieveStack
+        label="Knowledge base sieve"
+        items={sieveItems}
+        gates={[
+          { id: "profile", label: "Profile + memory" },
+          { id: "skip", label: "Skip-list + live URL" },
+        ]}
+        incomingLabel="Incoming"
+        droppedLabel="Dropped, with reason"
+        shortlistLabel="Shortlist · apply packets"
+        profile={
+          <div className="destiny-sieve-profile">
+            <div>
+              <span>Titles</span>
+              <b>Backend, Platform</b>
+            </div>
+            <div>
+              <span>Locations</span>
+              <b>India, Remote</b>
+            </div>
+            <div>
+              <span>Deal-breakers</span>
+              <b>US onsite</b>
+            </div>
+            <div>
+              <span>Level</span>
+              <b>Senior, not Staff</b>
+            </div>
+            <div>
+              <span>Skip-list</span>
+              <b>companies on board</b>
+            </div>
+          </div>
+        }
+      />
+    </GroveScene>
+  );
+}
+const queueSeed = [
+  { id: "northwind", title: "Northwind", meta: "Backend Engineer" },
+  { id: "harborsys", title: "HarborSys", meta: "Backend Engineer (Go)" },
+  { id: "infra", title: "ExampleInfra", meta: "Platform Engineer" },
+  { id: "demo", title: "DemoCo", meta: "Backend Engineer" },
+];
+const LEASE_MS = 5 * 60 * 1000;
+function QueueDemo() {
+  const [playing, setPlaying] = useState(true);
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) {
+      setPlaying(false);
+      setStep(12);
+    }
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => setStep((value) => (value + 1) % 26), 1000);
+    return () => window.clearInterval(id);
+  }, [playing]);
+  const s = step;
+  const items: D.QueueLeaseItem[] = queueSeed.map((item) => ({
+    ...item,
+    claimedBy: null,
+    remainingMs: 0,
+    totalMs: LEASE_MS,
+    done: false,
+  }));
+  const log: string[] = [];
+  let workerA = "idle";
+  let workerB = "idle";
+  if (s >= 1) log.push("Worker A asks the queue for the next item");
+  if (s >= 2) {
+    items[0].claimedBy = "Worker A";
+    items[0].remainingMs = LEASE_MS - (s - 2) * 14000;
+    workerA = "working Northwind";
+    log.push("Claim granted to Worker A · lease 05:00");
+  }
+  if (s >= 3) log.push("Worker B asks for the next item");
+  if (s >= 4) {
+    items[1].claimedBy = "Worker B";
+    items[1].remainingMs = LEASE_MS - (s - 4) * 16000;
+    workerB = "working HarborSys";
+    log.push("Northwind is taken, so Worker B gets HarborSys");
+  }
+  if (s >= 9) {
+    items[1].done = true;
+    items[1].claimedBy = null;
+    workerB = "done · HarborSys applied";
+    log.push("Worker B saved proof for HarborSys");
+  }
+  if (s >= 11) {
+    items[2].claimedBy = "Worker B";
+    items[2].remainingMs = LEASE_MS - (s - 11) * 12000;
+    workerB = "working ExampleInfra";
+    log.push("Worker B claims ExampleInfra");
+  }
+  if (s >= 15) {
+    items[0].done = true;
+    items[0].claimedBy = null;
+    workerA = "done · Northwind applied";
+    log.push("Worker A saved proof for Northwind");
+  }
+  if (s >= 17) {
+    items[3].claimedBy = "Worker A";
+    items[3].remainingMs = LEASE_MS - (s - 17) * 12000;
+    workerA = "working DemoCo";
+    log.push("Worker A claims DemoCo");
+  }
+  if (s >= 21) {
+    items[2].done = true;
+    items[2].claimedBy = null;
+    workerB = "done · ExampleInfra applied";
+  }
+  if (s >= 23) {
+    items[3].done = true;
+    items[3].claimedBy = null;
+    workerA = "done · DemoCo applied";
+    log.push("Every item handled once. No duplicate claims.");
+  }
+  return (
+    <GroveScene>
+      <D.PlaybackControls
+        playing={playing}
+        onPlayingChange={setPlaying}
+        onStep={() => setStep((value) => (value + 1) % 26)}
+        label="Queue lease playback"
+      />
+      <D.QueueLease
+        label="Smart queue"
+        workers={[
+          {
+            id: "a",
+            name: "Worker A",
+            status: workerA,
+            active: workerA.startsWith("working"),
+          },
+          {
+            id: "b",
+            name: "Worker B",
+            status: workerB,
+            active: workerB.startsWith("working"),
+          },
+        ]}
+        items={items}
+        log={log.slice(-6)}
+      />
+    </GroveScene>
+  );
+}
+const stageColumns: D.StageColumn[] = [
+  { id: "discovered", label: "Discovered" },
+  { id: "shortlisted", label: "Shortlisted" },
+  { id: "applied", label: "Applied" },
+  { id: "outreach", label: "Outreach" },
+  { id: "interview", label: "Interview" },
+];
+const stageStatus = [
+  "discovered",
+  "shortlisted · apply_ready",
+  "applied · proof saved",
+  "waiting · email sent with PDF",
+  "interview",
+];
+function StageDemo() {
+  const [playing, setPlaying] = useState(true);
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) {
+      setPlaying(false);
+      setStep(4);
+    }
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => setStep((value) => (value + 1) % 6), 1700);
+    return () => window.clearInterval(id);
+  }, [playing]);
+  const pos = Math.min(step, 4);
+  const cards: D.StageCard[] = [
+    {
+      id: "northwind",
+      title: "Northwind",
+      meta: "Backend Engineer",
+      stage: stageColumns[pos].id,
+      status: stageStatus[pos],
+      tone: "accent",
+      moving: true,
+    },
+    {
+      id: "cedar",
+      title: "CedarWorks",
+      meta: "Platform Engineer",
+      stage: "discovered",
+      status: "discovered",
+    },
+    {
+      id: "harbor",
+      title: "HarborSys",
+      meta: "Backend Engineer (Go)",
+      stage: "shortlisted",
+      status: "apply_ready",
+    },
+    {
+      id: "demo",
+      title: "DemoCo",
+      meta: "Backend Engineer, Distributed Systems",
+      stage: "shortlisted",
+      status: "apply_blocked",
+      tone: "blocked",
+      blocked: true,
+      reason: "work-auth question",
+    },
+    {
+      id: "infra",
+      title: "ExampleInfra",
+      meta: "Member of Technical Staff",
+      stage: "outreach",
+      status: "waiting",
+    },
+  ];
+  return (
+    <GroveScene>
+      <D.PlaybackControls
+        playing={playing}
+        onPlayingChange={setPlaying}
+        onStep={() => setStep((value) => (value + 1) % 5)}
+        label="Stage board playback"
+      />
+      <D.StageBoard
+        label="Application stages"
+        stages={stageColumns}
+        cards={cards}
+        activeStage={stageColumns[pos].id}
+      />
+    </GroveScene>
   );
 }
 type Demo = [string, string, ReactNode];
@@ -961,6 +1456,53 @@ const groups: Record<string, Demo[]> = {
           <D.RadioGroupItem value="b" aria-label="Second" />
         </D.RadioGroup>
       </D.DirectionProvider>,
+    ],
+  ],
+  "Product motion": [
+    [
+      "StatusPill",
+      "Semantic status with a live pulse, always paired with words.",
+      <StatusPillDemo />,
+    ],
+    [
+      "Reveal",
+      "Scroll-in entrance that stays still under reduced motion.",
+      <RevealDemo />,
+    ],
+    [
+      "AnimatedCounter",
+      "Count up to a metric when the number enters view.",
+      <CounterDemo />,
+    ],
+    [
+      "Bento",
+      "Responsive feature grid with counters and hover rise.",
+      <BentoDemo />,
+    ],
+    [
+      "LoopStrip",
+      "Numbered product loop with an active step and filling connectors.",
+      <LoopDemo />,
+    ],
+    [
+      "FlowPipeline",
+      "MCP clients wired into a hub and worker lanes. Grove light and dark.",
+      <PipelineDemo />,
+    ],
+    [
+      "SieveStack",
+      "Listings pass named gates. Drops keep a reason; fits light up.",
+      <SieveDemo />,
+    ],
+    [
+      "QueueLease",
+      "Workers claim a time-boxed lease. The next worker takes the next open item.",
+      <QueueDemo />,
+    ],
+    [
+      "StageBoard",
+      "A job moves across stages while a blocked card keeps its reason.",
+      <StageDemo />,
     ],
   ],
 };
