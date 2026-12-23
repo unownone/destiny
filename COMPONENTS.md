@@ -1,6 +1,6 @@
 # Destiny component inventory
 
-66 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
+69 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
 
 ## Actions
 
@@ -105,6 +105,9 @@
 | `AspectRatio` | Reserve a fixed media ratio. |
 | `ScrollArea` | Scroll a bounded region. |
 | `Resizable` | Drag the handle to resize panes. |
+| `EditorialShowcase` | Editorial cards in a Destiny carousel with header, progress and floating arrows. |
+| `Motion` | Shared hover, press, thumbnail zoom and arrow tokens. |
+| `Icons` | Product and brand marks for chips, badges and stack pills. |
 | `Carousel` | Swipe or use the controls. |
 | `DirectionProvider` | Right-to-left control order. |
 
@@ -175,3 +178,5 @@
 | [portal](ui/portal.tsx) | `useDestinyPortal`, `DestinyPortalProvider` |
 | [patterns](ui/patterns.tsx) | `MultiSelect`, `DatePicker`, `FileDropzone`, `BarChart`, `DataTable`, `PasswordInput` |
 | [scheme](ui/scheme.tsx) | `SchemePicker`, `AppearancePanel`, `schemes`, `Scheme`, `Appearance` |
+| [editorial](ui/editorial.tsx) | `EditorialCard`, `EditorialShowcase`, `EditorialItem` |
+| [icons](ui/icons.tsx) | `IkrOneIcon`, `JobOSIcon`, `ResumeAIIcon`, `ProsumeIcon`, `HireACatIcon`, `CodexIcon`, `LevelrailIcon`, `GitHubIcon`, `LinkedInIcon`, `XIcon`, `InstagramIcon`, `MediumIcon`, `HashnodeIcon`, `DevToIcon`, `SubstackIcon`, `CursorIcon`, `GoogleIcon`, `GeminiIcon`, `OpenAIIcon`, `AnthropicIcon`, `ClaudeIcon`, `CloudflareIcon`, `OracleIcon`, `DockerIcon`, `PostgresIcon`, `NeonIcon`, `LinearIcon`, `VercelIcon`, `NextJsIcon`, `AstroIcon`, `TypeScriptIcon`, `ReactIcon`, `ProductIcon`, `BrandIcon`, `IconProps`, `productIconNames`, `ProductIconName`, `brandIconNames`, `BrandIconName` |

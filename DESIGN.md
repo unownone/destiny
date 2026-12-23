@@ -16,6 +16,7 @@ Resume AI has 14 shadcn modules. Destiny adapts button, badge, input, textarea, 
 - The portfolio uses 88% width capped at 1340 px, fluid 16–54 px gaps and 60–100 px headings at −0.065 em tracking. The gallery caps at 1200 px. Keep display scale for page introductions. Use 14–18 px readable product text and mono only for short labels. Avoid tight tracking in editable content.
 - Divide sections with a single ink rule. Use low-opacity lines inside groups, stronger input boundaries, 4 px control corners and 8/16/32 px gaps. Prefer inline feedback. Reserve elevation for overlays.
 - The portfolio uses 200–350 ms transforms and a five-second decorative loop. Product controls use brief color changes and no continuous motion. Honor reduced motion. A static line drawing carries the expressive detail in the gallery.
+- Shared motion tokens (`--motion-ease-spring`, hover/press/slide durations, thumbnail zoom, arrow shift) live in `schemes.css` and ship in `style.css`. Editorial cards use those tokens for thumbnail zoom, the floating arrow, and carousel slides.
 - Resume AI pairs comfortable labeled fields with a live preview. JobOS keeps status and selection visible in compact rows. Stack both at narrow widths. The examples demonstrate hierarchy, not a proposed replacement for domain logic.
 
 ## Adaptive schemes in 1.2

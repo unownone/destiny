@@ -4,7 +4,7 @@ A shared React library and local reference for Resume AI and JobOS. Start with [
 
 ## Component catalog
 
-Browse the [66 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
+Browse the [69 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
 
 Text inputs and textareas use a single two-pixel stroke within the field bounds on focus. An invalid control keeps its error color. Forced-color mode uses the system highlight. Pair errors with visible text linked via aria-describedby.
 
@@ -96,6 +96,8 @@ Add `dark` on the same element as `destiny` for dark mode. Use a modern browser 
 | Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription | Use a named modal for details. Right is default. Keep the close affordance and restore focus on dismissal. |
 | Alert, AlertTitle, AlertDescription | Reserve role alert for important messages. Use destructive for errors. Use role status for routine saves. |
 | Badge, RecordList | Use outline badges for metadata and text for status. Supply stable ids, selected id, label and onSelect. Keep status content noninteractive inside the row button. |
+| EditorialShowcase, EditorialCard | Editorial header, progress, prev/next and borderless media cards. CSS classes also style static markup. |
+| ProductIcon, BrandIcon | Theme-aware SVG marks for products, social platforms and stack chips. Decorative by default. |
 
 Hover indicates availability, visible outlines identify keyboard focus, pressed rows retain a fill, and disabled controls are dimmed. See gallery.tsx for working compositions.
 

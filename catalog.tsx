@@ -102,6 +102,97 @@ function Dates() {
   return <D.Calendar mode="single" selected={value} onSelect={set} />;
 }
 const notify = (label: string) => () => D.toast(label);
+function cover(label: string, from: string, to: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 432"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="640" height="432" fill="url(#g)"/><text x="36" y="392" fill="#fff" font-size="42" font-family="sans-serif">${label}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+const showcaseItems: D.EditorialItem[] = [
+  {
+    id: "jobos",
+    href: "#JobOS",
+    image: cover("jobOS", "#102f2a", "#006653"),
+    imageAlt: "jobOS board preview",
+    category: "Job search",
+    title: "jobOS",
+    description:
+      "Keep applications, follow-ups and next steps in one shared record.",
+    meta: "jobs.ikr.one",
+    icon: <D.JobOSIcon size={18} />,
+  },
+  {
+    id: "resume-ai",
+    href: "#Resume%20AI",
+    image: cover("Resume AI", "#184de7", "#8faeff"),
+    imageAlt: "Resume AI editor preview",
+    category: "Resume builder",
+    title: "Resume AI",
+    description:
+      "Write, tailor and publish a résumé from one workspace.",
+    meta: "resumes.ikr.one",
+    icon: <D.ResumeAIIcon size={18} />,
+  },
+  {
+    id: "prosume",
+    href: "#Foundations",
+    image: cover("Prosume", "#802b72", "#ffa980"),
+    imageAlt: "Prosume review preview",
+    category: "Résumé review",
+    title: "Prosume",
+    description:
+      "See résumé feedback on the page, next to the sentence that prompted it.",
+    meta: "resume.ikr.one",
+    icon: <D.ProsumeIcon size={18} />,
+  },
+  {
+    id: "hire-a-cat",
+    href: "#Portfolio",
+    image: cover("Hire a Cat", "#0E0E10", "#FF6B00"),
+    imageAlt: "Hire a Cat marketplace preview",
+    category: "Marketplace",
+    title: "Hire a Cat",
+    description:
+      "Find a cat for the jobs that need knocking a glass off the table.",
+    meta: "hire-a-cat.com",
+    icon: <D.HireACatIcon size={18} />,
+  },
+];
+function MotionDemo() {
+  return (
+    <div className="destiny-motion-demo">
+      <div className="destiny-motion-swatch destiny-motion-hover destiny-motion-press">
+        Hover / press
+      </div>
+      <div className="destiny-editorial-media" style={{ minHeight: 88 }}>
+        <img
+          className="destiny-editorial-cover destiny-motion-thumb"
+          src={cover("Zoom", "#321d37", "#802b72")}
+          alt=""
+        />
+        <span className="destiny-editorial-go destiny-motion-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </div>
+    </div>
+  );
+}
+function IconGallery() {
+  return (
+    <div className="destiny-icon-grid">
+      {D.productIconNames.map((name) => (
+        <div className="destiny-icon-chip" key={name}>
+          <D.ProductIcon name={name} size={28} />
+          {name}
+        </div>
+      ))}
+      {D.brandIconNames.map((name) => (
+        <div className="destiny-icon-chip" key={name}>
+          <D.BrandIcon name={name} size={28} />
+          {name}
+        </div>
+      ))}
+    </div>
+  );
+}
 type Demo = [string, string, ReactNode];
 const groups: Record<string, Demo[]> = {
   Actions: [
@@ -816,6 +907,29 @@ const groups: Record<string, Demo[]> = {
           <div className="target">Preview</div>
         </D.ResizablePanel>
       </D.ResizablePanelGroup>,
+    ],
+    [
+      "EditorialShowcase",
+      "Editorial cards in a Destiny carousel with header, progress and floating arrows.",
+      <D.EditorialShowcase
+        eyebrow="Products"
+        title="Explore products"
+        subtitle="Previews of the products I build and ship."
+        actionHref="#Portfolio"
+        actionLabel="All products →"
+        label="Product showcase"
+        items={showcaseItems}
+      />,
+    ],
+    [
+      "Motion",
+      "Shared hover, press, thumbnail zoom and arrow tokens.",
+      <MotionDemo />,
+    ],
+    [
+      "Icons",
+      "Product and brand marks for chips, badges and stack pills.",
+      <IconGallery />,
     ],
     [
       "Carousel",
