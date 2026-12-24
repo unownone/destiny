@@ -53,6 +53,11 @@ export async function verifyEditor(page) {
   await inspector.getByLabel("Line height", { exact: true }).waitFor();
   await inspector.getByRole("button", { name: "Close inspector" }).click();
   await inspector.waitFor({ state: "detached" });
+  const bulletId = await bullet.getAttribute("id");
+  await page.waitForFunction(
+    (id) => document.activeElement?.id === id,
+    bulletId,
+  );
   assert(await bullet.evaluate((el) => document.activeElement === el));
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });

@@ -519,7 +519,6 @@ export function EditorControlsDemo() {
                 size="sm"
                 onClick={() => {
                   setPanel(false);
-                  requestAnimationFrame(() => anchor.current?.focus());
                 }}
               >
                 Done

@@ -390,9 +390,19 @@ export function ResponsiveInspector({
 }: ResponsiveInspectorProps) {
   const mobile = useIsMobile();
   const heading = React.useId();
+  const previouslyOpen = React.useRef(open);
+  // Restore a desktop dock's focus after React removes it, before the next paint.
+  // Mobile remains governed by Sheet's focus scope (including its close transition).
+  const useCommitEffect =
+    typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+  useCommitEffect(() => {
+    if (!mobile && previouslyOpen.current && !open) {
+      returnFocusRef?.current?.focus({ preventScroll: true });
+    }
+    previouslyOpen.current = open;
+  }, [mobile, open, returnFocusRef]);
   function close() {
     onOpenChange(false);
-    requestAnimationFrame(() => returnFocusRef?.current?.focus());
   }
   if (mobile)
     return (
@@ -405,7 +415,7 @@ export function ResponsiveInspector({
           onCloseAutoFocus={(event) => {
             if (returnFocusRef?.current) {
               event.preventDefault();
-              returnFocusRef.current.focus();
+              returnFocusRef.current.focus({ preventScroll: true });
             }
           }}
         >
