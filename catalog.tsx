@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import * as D from "./ui";
+import { EditorPrimitiveDemo } from "./editor-gallery";
 import { Search, Plus, ArrowUpRight, Paperclip, Star } from "lucide-react";
 
 const cities = ["Berlin", "London", "Melbourne", "Tokyo"];
@@ -690,6 +691,14 @@ function StageDemo() {
 }
 type Demo = [string, string, ReactNode];
 const groups: Record<string, Demo[]> = {
+  "Contextual editing": [
+    ["CompactField", "Quiet label and field wrapper", <EditorPrimitiveDemo kind="field"/>],
+    ["SelectionToolbar", "Selection formatting and block style actions", <EditorPrimitiveDemo kind="toolbar"/>],
+    ["BlockActionMenu", "Compact icon palette with hover and hold names", <EditorPrimitiveDemo kind="menu"/>],
+    ["EditorSaveButton", "Save status and compact mobile icon", <EditorPrimitiveDemo kind="save"/>],
+    ["FontPicker", "Search caller supplied font catalog and inherit a family", <EditorPrimitiveDemo kind="font"/>],
+    ["ResponsiveInspector", "Desktop dock and mobile style sheet", <EditorPrimitiveDemo kind="inspector"/>],
+  ],
   Actions: [
     [
       "Button",

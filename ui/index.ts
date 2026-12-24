@@ -73,3 +73,4 @@ export * from "./flow-pipeline.js";
 export * from "./sieve-stack.js";
 export * from "./queue-lease.js";
 export * from "./stage-board.js";
+export * from "./editor-controls.js";

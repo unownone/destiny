@@ -448,3 +448,43 @@ textarea {
 .type:last-child span { font-weight: 700; }
 .split label { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
 .split label :is(input,textarea) { text-transform: none; letter-spacing: normal; font-size: 16px; }
+
+/* Resume AI contextual editing example. The primitives themselves are in Destiny. */
+.editor-demo{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;min-width:0;font-size:13px;}
+.editor-demo-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px;border-bottom:1px solid var(--border);}
+.editor-demo-top>div:first-child{display:grid;gap:2px;min-width:0}.editor-demo-top>div:first-child span{font-size:11px;color:var(--muted-foreground)}.editor-demo-top>div:last-child{display:flex;gap:6px;align-items:center}
+.editor-demo-layout{display:flex;align-items:stretch;min-height:0;min-width:0}
+.editor-demo-content{width:48%;min-width:0;display:flex;flex-direction:column;border-inline-end:1px solid var(--border)}
+.editor-demo-toolbar{position:sticky;top:0;z-index:1;background:var(--background);padding:8px;border-bottom:1px solid var(--border)}
+.editor-demo-parameter{display:flex;align-items:end;gap:4px;padding:6px 0}
+.editor-demo-parameter>[data-slot=compact-field]{flex:1}
+.editor-demo-fields{padding:12px;display:grid;gap:12px;min-width:0}
+.editor-demo-section{border:1px solid var(--border);border-radius:var(--radius);min-width:0}
+.editor-demo .editor-demo-section-toggle{display:flex;justify-content:flex-start;width:100%;border-radius:var(--radius);background:color-mix(in srgb,var(--secondary) 55%,var(--background));gap:7px;padding:9px;box-shadow:none;white-space:normal}
+.editor-demo-section-toggle>span{flex:1;text-align:start}.editor-demo-section-toggle small{font-size:10px;letter-spacing:normal;text-transform:none;color:var(--muted-foreground)}
+.editor-demo-fields-inner{display:grid;gap:12px;padding:10px;min-width:0}
+.editor-demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.editor-demo-role,.editor-demo-list-heading,.editor-demo-preview-head{display:flex;align-items:center;gap:5px;justify-content:space-between}.editor-demo-role{border-bottom:1px solid var(--border);padding-bottom:7px}.editor-demo-role span,.editor-demo-list-heading span{font-size:11px;color:var(--muted-foreground);margin-left:auto}.editor-demo-list-heading span{margin-left:0}
+.editor-demo-achievements{border-inline-start:1px solid var(--border);padding-inline-start:8px;display:grid;gap:8px}.editor-demo-bullet{display:grid;grid-template-columns:10px minmax(0,1fr);align-items:center;gap:4px}
+.editor-demo-status{padding:9px 12px;margin-top:auto;border-top:1px solid var(--border);color:var(--muted-foreground);font-size:11px}
+.editor-demo-preview{background:color-mix(in srgb,var(--secondary) 45%,var(--background));flex:1;min-width:0;display:flex;flex-direction:column}
+.editor-demo-preview-head{padding:11px 12px;border-bottom:1px solid var(--border);font-size:12px}.editor-demo-preview-head>span{display:flex;align-items:center;gap:6px}.editor-demo-preview-head small{font-size:10px;letter-spacing:normal;color:var(--muted-foreground)}
+.editor-demo-paper-container{container-type:inline-size;margin:14px;min-width:0}
+.editor-demo .editor-demo-paper{background:white;color:#222;min-height:0;aspect-ratio:210/297;margin:0;padding:7%;font:400 2.1cqw/1.45 Arial,sans-serif;box-shadow:0 3px 12px #0003;overflow-wrap:anywhere}
+.editor-demo-paper h3{font-family:Arial,sans-serif;font-size:2em;letter-spacing:normal;margin:0 0 .3em;line-height:1.1;color:#222}.editor-demo-paper h4{font-weight:bold;font-size:1.1em;margin:1.6em 0 .5em;border-bottom:1px solid #aaa;padding-bottom:.25em}.editor-demo-paper p{margin:.5em 0}.editor-demo-paper ul{list-style:disc;padding-left:1.3em;margin:.6em 0}.editor-demo-paper li{margin-bottom:.5em}.editor-demo-paper-role{display:flex;justify-content:space-between;gap:6px}.editor-demo-paper em{font-size:.85em}.editor-demo-paper a{color:#184de7;text-decoration:underline}
+.editor-demo-inherit{color:var(--muted-foreground);font-size:11px;background:var(--secondary);padding:8px;border-radius:var(--radius)}
+.editor-demo-toggle-set{display:flex;gap:3px;background:var(--secondary);border-radius:var(--radius);padding:3px}.editor-demo-toggle-set button{flex:1}
+.editor-demo-advanced{width:100%;justify-content:flex-start;box-shadow:none;border-top:1px solid var(--border)}
+.editor-demo-layout>[data-slot=responsive-inspector]{max-height:850px}
+@media(min-width:768px) and (max-width:1050px){.editor-demo[data-inspector-open] .editor-demo-content{width:55%}.editor-demo[data-inspector-open] .editor-demo-preview{display:none}}
+@media(max-width:767px){.editor-demo-layout{display:block}.editor-demo-content{width:100%;border:0}.editor-demo-content[data-mobile-hidden]{display:none}.editor-demo-preview{display:none}.editor-demo-preview[data-mobile-visible]{display:flex}.editor-demo-toolbar{position:sticky;top:auto;bottom:0;order:2;margin-top:auto;padding:5px}.editor-demo-status{order:3}.editor-demo-fields{padding:8px}.editor-demo-grid{grid-template-columns:1fr}.editor-demo-top{padding:8px}.editor-demo-top>div:first-child strong{font-size:12px}.editor-demo-paper-container{margin:10px}}
+[data-slot=responsive-inspector-sheet] .editor-demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editor-demo-content{max-height:min(760px,calc(100dvh - 90px))}
+.editor-demo-fields{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.editor-demo-toolbar{position:relative;flex:none}
+@media(max-width:767px){.editor-demo-content{max-height:calc(100dvh - 112px)}.editor-demo-toolbar{position:relative;order:2}}
+.editor-demo .editor-demo-paper p{color:#333;font-size:inherit;line-height:inherit}
+.editor-demo .editor-demo-paper-role em{color:#333}
+.editor-demo[data-inspector-open] .editor-demo-content{width:40%}
+.editor-demo [data-slot=compact-field] input[type=color]{width:40px;min-height:32px;padding:3px}
+@media(max-width:767px){.editor-demo{width:calc(100vw - 12px);margin-inline:calc((100% - (100vw - 12px))/2)}.editor-demo[data-inspector-open] .editor-demo-content{width:100%}}

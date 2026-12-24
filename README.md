@@ -140,3 +140,37 @@ Space Grotesk Variable is the UI family across all schemes. The library bundles 
 ## UI audit
 
 Run `npm run audit:destiny` before building. Consumers run the packaged audit with their UI source roots, including HTML templates and the stylesheet entry. TypeScript is required at build time. The check flags raw buttons, inputs, textareas, selects, labels, dialogs, progress indicators and tables in JSX, static HTML strings and direct element creation, plus direct imports from alternative primitive packages. Native links, and disclosure semantics remain available. The kit implements primitives in ui/ and audits the gallery as a consumer. Browser tests cover rendered controls, focus and menu placement.
+
+## Contextual editor controls
+
+Open **Resume AI** in the gallery for a synthetic text-editing example, or search
+the **Contextual editing** catalog group. The editor primitives are data-neutral:
+
+- `CompactField` wraps an existing Destiny Input, Textarea or NativeSelect with
+  a visible label and optional contextual hint. It does not change default
+  field styling elsewhere in an app. Use a stable ID; pass validation and
+  disabled/read-only props to the actual field.
+- `SelectionToolbar` takes an array of `EditorAction` descriptors with explicit
+  disabled and pressed states. Direct pointer actions preserve input selection;
+  keep the logical selection (document ID, block ID and offsets) in the
+  consuming editor so menu/keyboard actions cannot target a stale block.
+  Actions marked `compact` move into the overflow menu below 768px.
+- `BlockActionMenu` shows infrequent commands in a compact icon palette. Names
+  appear on hover, keyboard focus or a 500 ms touch hold; a hold does not execute.
+  Disabled/destructive states remain explicit. The caller owns authorization, undo,
+  confirmation and persistence.
+- `EditorSaveButton` is controlled by dirty/saving/saved status, with an icon-only
+  presentation on mobile and an accessible name in every state.
+- `ResponsiveInspector` is an in-flow desktop dock or a focus-trapped mobile
+  sheet. Its children use parent-controlled state so resizing between layouts
+  does not lose values. Supply a return-focus ref. The caller controls placement
+  next to the preview and should scale rather than repaginate the preview.
+- `FontPicker` accepts a caller-provided font catalog and a controlled family
+  value; `undefined` means inherit. Search covers the entire supplied catalog
+  and renders results incrementally. Destiny does not fetch or license fonts.
+
+The gallery demonstrates the controls with local fictional data, not a document
+rendering or persistence API. Resume AI remains responsible for its structured
+rich-text runs, typography inheritance, renderer fidelity, lock semantics and
+exact saved revisions. No editor mutation or external call happens inside the
+shared library.

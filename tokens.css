@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "./schemes.css";
 @import "./fields.css";
+@import "./editor-controls.css";
 @source "./ui";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {

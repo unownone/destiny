@@ -1,6 +1,17 @@
 # Destiny component inventory
 
-78 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
+84 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
+
+## Contextual editing
+
+| Component | Usage |
+| --- | --- |
+| `CompactField` | Quiet label and field wrapper |
+| `SelectionToolbar` | Selection formatting and block style actions |
+| `BlockActionMenu` | Compact icon palette with hover and hold names |
+| `EditorSaveButton` | Save status and compact mobile icon |
+| `FontPicker` | Search caller supplied font catalog and inherit a family |
+| `ResponsiveInspector` | Desktop dock and mobile style sheet |
 
 ## Actions
 
@@ -204,3 +215,4 @@
 | [sieve-stack](ui/sieve-stack.tsx) | `SieveItem`, `SieveGate`, `SieveStack` |
 | [queue-lease](ui/queue-lease.tsx) | `QueueWorker`, `QueueLeaseItem`, `LeaseTimer`, `QueueLease` |
 | [stage-board](ui/stage-board.tsx) | `StageColumn`, `StageCard`, `StageBoard` |
+| [editor-controls](ui/editor-controls.tsx) | `CompactField`, `BlockActionMenu`, `EditorSaveButton`, `SelectionToolbar`, `ResponsiveInspector`, `FontPicker`, `CompactFieldProps`, `EditorAction`, `ResponsiveInspectorProps`, `FontPickerProps` |
