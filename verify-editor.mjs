@@ -4,6 +4,48 @@ export async function verifyEditor(page) {
   await page.locator("nav").getByText("Resume AI", { exact: true }).click();
   const demo = page.locator(".editor-demo");
   const bullet = demo.getByLabel("Achievement 1", { exact: true });
+  // Collapse must remove the section body AND its occupied space. A flex-filled
+  // grid with stretched auto rows can otherwise keep a tall blank card.
+  const contact = demo.getByRole("button", { name: /Contact details/ });
+  const work = demo.getByRole("button", { name: /Work experience/ });
+  const name = demo.getByLabel("Candidate name", { exact: true });
+  const size = (locator) =>
+    locator.evaluate((el) => ({
+      header: el.getBoundingClientRect().height,
+      card: el.parentElement.getBoundingClientRect().height,
+    }));
+  async function assertFolded(locator) {
+    assert.equal(await locator.getAttribute("aria-expanded"), "false");
+    const { header, card } = await size(locator);
+    assert(
+      card <= header + 2.1,
+      `Collapsed card kept blank space: ${card} vs header ${header}`,
+    );
+  }
+  for (const width of [1280, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const originalName = await name.inputValue();
+    const originalBullet = await bullet.inputValue();
+    const before = await size(contact);
+    await work.click();
+    await assertFolded(work);
+    assert.equal(await bullet.count(), 0);
+    const after = await size(contact);
+    assert(
+      Math.abs(before.card - after.card) <= 1,
+      `Adjacent section stretched: ${before.card} → ${after.card}`,
+    );
+    await contact.click();
+    await assertFolded(contact);
+    await assertFolded(work);
+    assert.equal(await name.count(), 0);
+    await contact.click();
+    await work.click();
+    assert.equal(await contact.getAttribute("aria-expanded"), "true");
+    assert.equal(await work.getAttribute("aria-expanded"), "true");
+    assert.equal(await name.inputValue(), originalName);
+    assert.equal(await bullet.inputValue(), originalBullet);
+  }
   const select = async () => {
     await page.mouse.move(5, 5);
     await bullet.focus();
