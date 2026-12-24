@@ -1,5 +1,6 @@
 import { SchemePicker, type Scheme } from "./ui";
 import { Components } from "./catalog";
+import { EditorControlsDemo } from "./editor-gallery";
 import { IconsGallery } from "./icons-gallery";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -154,7 +155,9 @@ function Resume() {
     ),
     [saved, S] = useState("");
   return (
-    <Section n="01" title="Profile">
+    <>
+    <Section n="01" title="Contextual editor"><EditorControlsDemo /></Section>
+    <Section n="02" title="Profile">
       <div className="split">
         <form
           onSubmit={(e) => {
@@ -201,6 +204,7 @@ function Resume() {
         </article>
       </div>
     </Section>
+    </>
   );
 }
 const jobs = [
@@ -311,7 +315,7 @@ function App() {
       <main>
         <div className="hero">
           <div>
-            <small>Design system &nbsp; / &nbsp; v1.3</small>
+            <small>Design system &nbsp; / &nbsp; v1.4</small>
             <h1>
               {pages[page]}
               <span>.</span>
@@ -346,7 +350,7 @@ function App() {
         ))}
       </main>
       <footer>
-        <small>Destiny / 1.0</small>
+        <small>Destiny / 1.4</small>
         <a href="https://github.com/unownone/destiny">
           Source <ArrowUpRight size={16} />
         </a>

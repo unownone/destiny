@@ -83,10 +83,7 @@ import {
 <Bento>
   <BentoItem span={2}>Bring any agent</BentoItem>
 </Bento>;
-<LoopStrip
-  label="Loop"
-  steps={[{ id: "find", label: "Find" }]}
-/>;
+<LoopStrip label="Loop" steps={[{ id: "find", label: "Find" }]} />;
 <FlowPipeline
   label="Pipeline"
   sources={[{ id: "claude", label: "Claude" }]}
@@ -103,3 +100,31 @@ import {
 <StageBoard label="Stages" stages={[]} cards={[]} />;
 // @ts-expect-error Unknown status pill tones must fail.
 <StatusPill tone="unknown">nope</StatusPill>;
+
+import {
+  CompactField,
+  SelectionToolbar,
+  BlockActionMenu,
+  FontPicker,
+  ResponsiveInspector,
+  EditorSaveButton,
+  type EditorAction,
+} from "@unownone/destiny";
+const editActions: EditorAction[] = [
+  { id: "bold", label: "Bold", icon: <span>B</span>, onAction() {} },
+];
+<CompactField label="Name" htmlFor="name">
+  <Input id="name" />
+</CompactField>;
+<SelectionToolbar context="Selected text" actions={editActions} />;
+<BlockActionMenu actions={editActions} />;
+<FontPicker families={["Inter"]} onChange={(name) => name?.trim()} />;
+<ResponsiveInspector
+  open={false}
+  onOpenChange={() => {}}
+  title="Text style"
+  description="Block"
+>
+  <Input />
+</ResponsiveInspector>;
+<EditorSaveButton status="dirty" onSave={() => {}} />;

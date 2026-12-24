@@ -1,3 +1,4 @@
+import { verifyEditor } from "./verify-editor.mjs";
 import { verifyControls } from "./verify-controls.mjs";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -12,7 +13,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 try {
-  const page = await (await browser.newContext()).newPage();
+  const page = await (await browser.newContext({permissions:["clipboard-read","clipboard-write"]})).newPage();
   page.setDefaultTimeout(3500);
   page.on("pageerror", (e) => {
     console.error(e);
@@ -86,7 +87,7 @@ try {
   await click("Components");
   const filter = page.getByRole("searchbox", { name: "Search components" });
   await filter.waitFor();
-  assert.equal(await page.locator("[data-demo]").count(), 78);
+  assert.equal(await page.locator("[data-demo]").count(), 84);
   await filter.fill("multi select");
   await page.locator("[data-demo=Button]").waitFor({ state: "detached" });
   assert.equal(await page.locator("[data-demo]").count(), 1);
@@ -132,6 +133,7 @@ try {
   await page.getByRole("button", { name: "32px" }).click();
   await page.getByRole("button", { name: "Copy <CursorIcon size={32} />" }).click();
   await page.getByText("Copied <CursorIcon size={32} />").waitFor();
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()), "<CursorIcon size={32} />");
   await click("Resume AI");
   await page.getByLabel("Full name").fill("Sam Green");
   await page.getByText("Sam Green").waitFor();
@@ -147,6 +149,7 @@ try {
   await page.getByLabel("Search applications").fill("xyz");
   await page.getByText(/No matches/).waitFor();
   await verifyControls(page);
+  await verifyEditor(page);
   console.log("Flows complete");
 } finally {
   await browser.close();
