@@ -488,3 +488,11 @@ textarea {
 .editor-demo[data-inspector-open] .editor-demo-content{width:40%}
 .editor-demo [data-slot=compact-field] input[type=color]{width:40px;min-height:32px;padding:3px}
 @media(max-width:767px){.editor-demo{width:calc(100vw - 12px);margin-inline:calc((100% - (100vw - 12px))/2)}.editor-demo[data-inspector-open] .editor-demo-content{width:100%}}
+.workspace-demo{border:1px solid var(--border);padding:10px;display:grid;gap:12px;min-width:0}
+.workspace-demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:16px}
+.workspace-demo-grid>div>h3{font-size:16px;margin:8px 0 12px}
+.workspace-demo [data-slot=document-toolbar]{padding:6px 0}
+.workspace-demo [data-slot=document-toolbar-title] button{max-width:100%;overflow:hidden}
+.workspace-demo [data-slot=document-toolbar-actions] button{box-shadow:none}
+.workspace-demo [data-slot=revision-select]>span:first-child{font-size:13px}
+@media(max-width:767px){.workspace-demo-grid{grid-template-columns:minmax(0,1fr)}.workspace-demo{padding:6px}.workspace-demo [data-slot=document-toolbar]{flex-wrap:wrap}.workspace-demo [data-slot=document-toolbar-actions]{margin-left:auto}}

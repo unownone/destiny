@@ -216,3 +216,23 @@
 | [queue-lease](ui/queue-lease.tsx) | `QueueWorker`, `QueueLeaseItem`, `LeaseTimer`, `QueueLease` |
 | [stage-board](ui/stage-board.tsx) | `StageColumn`, `StageCard`, `StageBoard` |
 | [editor-controls](ui/editor-controls.tsx) | `CompactField`, `BlockActionMenu`, `EditorSaveButton`, `SelectionToolbar`, `ResponsiveInspector`, `FontPicker`, `CompactFieldProps`, `EditorAction`, `ResponsiveInspectorProps`, `FontPickerProps` |
+
+## Workspace compositions
+
+These are presentation controls, not resume-specific state or persistence.
+
+| Component | Usage |
+| --- | --- |
+| `SettingsSection` | Inside `Accordion type="multiple"`; keep current settings visible in a compact summary. |
+| `PropertyRow`, `NumericStepper` | Compact label/control rows and bounded number increments with units. |
+| `FontInventoryRow` | A font specimen and usage information; use `FontPicker allowInherit={false}` for a required document default. |
+| `ResponsiveActionDialog` | Controlled desktop dialog / mobile bottom sheet with a scrollable body and pinned footer, keeping the same mounted form across breakpoints. |
+| `ChoiceCards` | Labelled single-selection format tiles; native radio keyboard semantics. |
+| `DocumentToolbar` | Title/menu and state on the left; contextual actions on the right. The host chooses the primary action. |
+| `SidebarPeek` | Temporary navigation over an existing icon rail; never changes the persistent sidebar width. |
+| `RevisionTimeline` | Group saved versions by date. Pass the currently selected revision and authorized actions. |
+| `FileDropRegion`, `FileDropZone` | A page drop region with a persistent compact or empty-state large file picker. The host validates file contents and decides whether to import; Destiny never uploads. |
+
+All examples are in the Resume AI gallery. Use the Paper scheme and existing tokens. Icon-only actions require accessible names. Keep public-link permissions, publication, locking, save and restore semantics in the host application. `accept` is a file-picker hint, not security validation; validate MIME, bytes, limits, and archive contents before processing.
+
+Set `animated` on `CollapsibleContent` for opt-in height transitions. Sheet and workspace action transitions are short, and all honor reduced motion.

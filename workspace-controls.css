@@ -1,0 +1,656 @@
+/* Compositions are scoped by scope.mjs, and use only existing Destiny tokens. */
+.destiny-settings-section {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.destiny-settings-section[data-state="open"] {
+  border-color: color-mix(
+    in srgb,
+    var(--foreground) 32%,
+    var(--border)
+  ) !important;
+}
+.destiny-settings-trigger {
+  padding: 14px !important;
+  align-items: center !important;
+  text-decoration: none !important;
+}
+.destiny-settings-trigger[data-state="open"] {
+  background: color-mix(in srgb, var(--secondary) 48%, var(--background));
+  border-radius: 0;
+}
+.destiny-settings-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: left;
+}
+.destiny-settings-label > span:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+.destiny-settings-label strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+.destiny-settings-label small,
+[data-slot="font-inventory-row"] small,
+[data-slot="file-drop-zone"] small {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+  font-weight: 400;
+}
+.destiny-settings-icon,
+[data-slot="file-drop-icon"] {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+.destiny-settings-trigger[data-state="open"] .destiny-settings-icon {
+  background: var(--selection);
+  color: var(--primary);
+}
+.destiny-settings-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.destiny-settings-body {
+  padding: 12px !important;
+  border-top: 1px solid var(--border);
+}
+.destiny-settings-section [data-slot="accordion-content"][data-state="open"] {
+  animation: destiny-setting-expand 200ms ease-out;
+}
+.destiny-settings-section [data-slot="accordion-content"][data-state="closed"] {
+  animation: destiny-setting-collapse 180ms ease-in;
+}
+@keyframes destiny-setting-expand {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes destiny-setting-collapse {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+[data-slot="property-row"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 13px;
+}
+[data-slot="property-row"] > div {
+  min-width: 0;
+  max-width: 65%;
+}
+[data-slot="numeric-stepper"] {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="numeric-stepper"] output {
+  min-width: 44px;
+  text-align: center;
+  font-size: 13px;
+  white-space: nowrap;
+}
+[data-slot="numeric-stepper"] button {
+  box-shadow: none;
+}
+[data-slot="font-inventory-row"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+[data-slot="font-inventory-row"] > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+[data-slot="font-specimen"] {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--secondary);
+  border-radius: var(--radius);
+  font-size: 22px;
+  flex: none;
+}
+.destiny-choice-cards {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(85px, 100%), 1fr));
+  gap: 8px;
+}
+[data-slot="choice-card"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 90px;
+  cursor: pointer;
+  min-width: 0;
+  font-size: 13px;
+}
+[data-slot="choice-card"] small {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+[data-slot="choice-card"][data-selected="true"] {
+  background: var(--selection);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+[data-slot="choice-card"][data-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+[data-slot="choice-card"]:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.destiny-choice-radio {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+}
+.destiny-choice-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+}
+[data-slot="responsive-action-overlay"] {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.4);
+}
+[data-slot="responsive-action-dialog"] {
+  position: fixed;
+  z-index: 51;
+  left: 50%;
+  top: 50%;
+  --action-rest: translate(-50%, -50%);
+  --action-offscreen: translate(-50%, calc(-50% + 8px));
+  transform: var(--action-rest);
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 48px #0003;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+[data-slot="responsive-action-header"] {
+  position: relative;
+  padding: 18px 48px 15px 20px;
+  border-bottom: 1px solid var(--border);
+}
+[data-slot="responsive-action-header"] h2 {
+  font-size: 19px;
+  font-weight: 650;
+  margin: 0;
+  line-height: 1.35;
+}
+[data-slot="responsive-action-header"] p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin: 4px 0 0;
+}
+[data-slot="responsive-action-header"] button {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  box-shadow: none;
+}
+[data-slot="responsive-action-body"] {
+  overflow: auto;
+  min-height: 0;
+  padding: 18px 20px;
+  overscroll-behavior: contain;
+}
+[data-slot="responsive-action-footer"] {
+  flex: none;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+[data-slot="responsive-action-overlay"][data-state="open"] {
+  animation: destiny-fade-in 180ms ease-out;
+}
+[data-slot="responsive-action-overlay"][data-state="closed"] {
+  animation: destiny-fade-out 180ms ease-in;
+}
+[data-slot="responsive-action-dialog"][data-state="open"] {
+  animation: destiny-action-enter 200ms ease-out;
+}
+[data-slot="responsive-action-dialog"][data-state="closed"] {
+  animation: destiny-action-exit 180ms ease-in;
+}
+@keyframes destiny-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes destiny-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+[data-slot="document-toolbar"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  min-height: 58px;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+}
+[data-slot="document-toolbar-title"] {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+[data-slot="document-toolbar-status"] {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+[data-slot="document-toolbar-actions"] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.destiny-sidebar-peek {
+  width: var(--sidebar-width, 228px) !important;
+  max-width: min(85vw, 320px) !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  background: var(--secondary) !important;
+}
+.destiny-sidebar-peek-overlay {
+  background: rgba(0, 0, 0, 0.14) !important;
+}
+.destiny-sidebar-peek-title {
+  padding: 18px 45px 18px 16px;
+}
+.destiny-sidebar-peek-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+}
+.destiny-sidebar-peek-body button {
+  justify-content: flex-start;
+}
+.destiny-sidebar-peek-footer {
+  border-top: 1px solid var(--border);
+  padding: 12px;
+}
+[data-slot="revision-timeline"] {
+  display: grid;
+  gap: 20px;
+}
+[data-slot="revision-group"] h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  letter-spacing: 0.055em;
+  margin: 0 0 9px;
+  font-weight: 650;
+}
+[data-slot="revision-group"] ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+[data-slot="revision-group"] li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  position: relative;
+}
+[data-slot="revision-group"] li:not(:last-child):before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 19px;
+  bottom: -19px;
+  width: 1px;
+  background: var(--border);
+}
+[data-slot="revision-marker"] {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--muted-foreground);
+  background: var(--background);
+  border-radius: 50%;
+  margin: 15px 0 0 4px;
+  z-index: 1;
+}
+[data-tone="current"] > [data-slot="revision-marker"] {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+[data-tone="positive"] > [data-slot="revision-marker"] {
+  background: var(--workspace-positive);
+  border-color: var(--workspace-positive);
+}
+[data-slot="revision-row"] {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition:
+    background 180ms,
+    border-color 180ms;
+}
+[data-selected="true"] > [data-slot="revision-row"] {
+  background: var(--selection);
+  border-color: var(--primary);
+}
+[data-slot="revision-select"] {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+}
+[data-slot="revision-select"] > span:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+[data-slot="revision-select"] small {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+[data-slot="revision-description"] {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+[data-slot="revision-actions"] {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+[data-slot="revision-actions"] button {
+  box-shadow: none;
+}
+[data-slot="file-drop-region"] {
+  position: relative;
+  isolation: isolate;
+}
+[data-slot="file-drop-zone"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px dashed var(--muted-foreground);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: color-mix(in srgb, var(--secondary) 22%, var(--background));
+  transition:
+    border-color 180ms,
+    background 180ms;
+  flex-wrap: wrap;
+}
+[data-slot="file-drop-zone"] > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 140px;
+  gap: 4px;
+  font-size: 14px;
+}
+[data-slot="file-drop-zone"] button {
+  box-shadow: none;
+  flex: none;
+}
+[data-slot="file-drop-zone"][data-variant="large"] {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  min-height: 225px;
+}
+[data-slot="file-drop-zone"][data-variant="large"] > div {
+  flex: none;
+}
+[data-slot="file-drop-zone"][data-variant="large"]
+  [data-slot="file-drop-icon"] {
+  width: 55px;
+  height: 55px;
+}
+[data-slot="file-drop-icon"] {
+  color: var(--primary);
+  width: 44px;
+  height: 44px;
+}
+[data-slot="file-drop-overlay"] {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--primary);
+  border: 2px dashed var(--primary);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--background) 95%, transparent);
+  pointer-events: none;
+  min-height: 100px;
+}
+@media (max-width: 767px) {
+  [data-slot="responsive-action-dialog"] {
+    top: auto;
+    left: 0;
+    bottom: 0;
+    --action-rest: translateY(0);
+    --action-offscreen: translateY(100%);
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    border-radius: 10px 10px 0 0;
+  }
+  [data-slot="responsive-action-footer"] {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  [data-slot="responsive-action-footer"] button {
+    min-height: 44px;
+  }
+  [data-slot="document-toolbar"] {
+    padding: 8px;
+    gap: 5px;
+  }
+  [data-slot="document-toolbar-actions"] {
+    gap: 3px;
+  }
+  [data-slot="revision-actions"] button {
+    min-height: 40px;
+  }
+}
+@keyframes destiny-action-enter {
+  from {
+    transform: var(--action-offscreen);
+  }
+  to {
+    transform: var(--action-rest);
+  }
+}
+@keyframes destiny-action-exit {
+  from {
+    transform: var(--action-rest);
+  }
+  to {
+    transform: var(--action-offscreen);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .destiny-settings-section [data-slot="accordion-content"],
+  [data-slot="responsive-action-dialog"],
+  [data-slot="responsive-action-overlay"],
+  [data-slot="revision-row"],
+  [data-slot="file-drop-zone"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.destiny-settings-section > h3 {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+}
+.destiny-settings-label small,
+[data-slot="font-inventory-row"] small,
+[data-slot="file-drop-zone"] small,
+[data-slot="revision-select"] small,
+[data-slot="choice-card"] small {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:scope {
+  --workspace-positive: #286e48;
+}
+:scope.dark {
+  --workspace-positive: #8dd5a3;
+}
+[data-tone="positive"] [data-slot="revision-select"] [data-slot="badge"] {
+  color: var(--workspace-positive);
+  background: color-mix(
+    in srgb,
+    var(--workspace-positive) 12%,
+    var(--background)
+  );
+}
+[data-tone="current"] [data-slot="revision-select"] [data-slot="badge"] {
+  color: var(--primary);
+  background: var(--selection);
+}
+[data-slot="collapsible-content"][data-motion="true"] {
+  overflow: hidden;
+}
+[data-slot="collapsible-content"][data-motion="true"][data-state="open"] {
+  animation: destiny-disclosure-expand 200ms ease-out;
+}
+[data-slot="collapsible-content"][data-motion="true"][data-state="closed"] {
+  animation: destiny-disclosure-collapse 180ms ease-in;
+}
+@keyframes destiny-disclosure-expand {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+@keyframes destiny-disclosure-collapse {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="collapsible-content"][data-motion="true"] {
+    animation: none !important;
+  }
+}
+/* Keep compositions independent of host-wide header, button and heading styles. */
+[data-slot="responsive-action-header"] {
+  display: block;
+  text-align: left;
+}
+[data-slot="responsive-action-body"] {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+[data-slot="document-toolbar-title"] {
+  align-items: flex-start;
+}
+[data-slot="revision-select"] {
+  color: var(--foreground);
+  text-decoration: none !important;
+  box-shadow: none;
+  background: transparent;
+}
+[data-slot="revision-select"] strong,
+[data-slot="revision-description"] {
+  text-decoration: none !important;
+}
+[data-slot="revision-group"] h3 {
+  letter-spacing: 0.055em;
+  line-height: 1.4;
+}
+.destiny-settings-label strong {
+  letter-spacing: normal;
+}

@@ -1,3 +1,4 @@
+import { verifyWorkspace } from "./verify-workspace.mjs";
 import { verifyEditor } from "./verify-editor.mjs";
 import { verifyControls } from "./verify-controls.mjs";
 import { chromium } from "playwright";
@@ -150,6 +151,7 @@ try {
   await page.getByText(/No matches/).waitFor();
   await verifyControls(page);
   await verifyEditor(page);
+  await verifyWorkspace(page);
   console.log("Flows complete");
 } finally {
   await browser.close();
