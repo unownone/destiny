@@ -480,6 +480,8 @@ export type FontPickerProps = {
   value?: string;
   onChange: (family: string | undefined) => void;
   inheritedFamily?: string;
+  /** False when selecting a required document default. */
+  allowInherit?: boolean;
   label?: string;
   disabled?: boolean;
   className?: string;
@@ -490,6 +492,7 @@ export function FontPicker({
   value,
   onChange,
   inheritedFamily,
+  allowInherit = true,
   label = "Font family",
   disabled,
   className,
@@ -543,14 +546,14 @@ export function FontPicker({
         variant="outline"
         size="sm"
         data-slot="font-picker-trigger"
-        aria-label={label + ": " + (value ?? "Inherit")}
+        aria-label={label + ": " + (value ?? (allowInherit ? "Inherit" : "Choose a font"))}
         aria-expanded={open}
         aria-controls={open ? id + "-options" : undefined}
         disabled={disabled}
         onClick={toggle}
       >
-        <span>{value ?? "Inherit"}</span>
-        {!value && inheritedFamily && (
+        <span>{value ?? (allowInherit ? "Inherit" : "Choose a font")}</span>
+        {!value && allowInherit && inheritedFamily && (
           <span data-slot="font-picker-inherited">{inheritedFamily}</span>
         )}
         <ChevronDown aria-hidden="true" />
@@ -573,14 +576,14 @@ export function FontPicker({
             role="group"
             aria-label="Font choices"
           >
-            <Button
+            {allowInherit && <Button
               type="button"
               variant="ghost"
               aria-pressed={!value}
               onClick={() => choose()}
             >
               Inherit{!value && <Check aria-hidden="true" />}
-            </Button>
+            </Button>}
             {matches.slice(0, limit).map((family) => (
               <Button
                 type="button"

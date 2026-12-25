@@ -20,11 +20,13 @@ function CollapsibleTrigger({
 }
 
 function CollapsibleContent({
+  animated = false,
   ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {
+}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent> & { animated?: boolean }) {
   return (
     <CollapsiblePrimitive.CollapsibleContent
       data-slot="collapsible-content"
+      data-motion={animated ? "true" : undefined}
       {...props}
     />
   );

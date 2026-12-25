@@ -3,6 +3,7 @@
 @import "./schemes.css";
 @import "./fields.css";
 @import "./editor-controls.css";
+@import "./workspace-controls.css";
 @source "./ui";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {

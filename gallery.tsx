@@ -1,6 +1,7 @@
 import { SchemePicker, type Scheme } from "./ui";
 import { Components } from "./catalog";
 import { EditorControlsDemo } from "./editor-gallery";
+import { WorkspaceControlsDemo } from "./workspace-gallery";
 import { IconsGallery } from "./icons-gallery";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -157,6 +158,7 @@ function Resume() {
   return (
     <>
     <Section n="01" title="Contextual editor"><EditorControlsDemo /></Section>
+    <Section n="01b" title="Workspace controls"><WorkspaceControlsDemo /></Section>
     <Section n="02" title="Profile">
       <div className="split">
         <form
