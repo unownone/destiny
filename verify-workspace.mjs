@@ -97,6 +97,23 @@ export async function verifyWorkspace(page) {
       "example",
     );
     await page.setViewportSize({ width, height: 900 });
+    // A breakpoint change must not restart the entrance animation or change opacity.
+    await dialog.evaluate(
+      (el) =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
+    assert.equal(
+      await dialog.evaluate((el) => getComputedStyle(el).opacity),
+      "1",
+    );
+    assert.equal(
+      await dialog.evaluate((el) =>
+        el.getAnimations().some((a) => a.playState === "running"),
+      ),
+      false,
+    );
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
@@ -124,13 +141,11 @@ export async function verifyWorkspace(page) {
       await demo.locator("[role=status]").last().innerText(),
       /Download v14/,
     );
-    await demo
-      .locator("input[type=file]")
-      .setInputFiles({
-        name: "example.pdf",
-        mimeType: "application/pdf",
-        buffer: Buffer.from("fixture"),
-      });
+    await demo.locator("input[type=file]").setInputFiles({
+      name: "example.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from("fixture"),
+    });
     assert.equal(
       await demo.getByText("example.pdf · Ready for review").count(),
       1,

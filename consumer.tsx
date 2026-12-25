@@ -129,11 +129,81 @@ const editActions: EditorAction[] = [
 </ResponsiveInspector>;
 <EditorSaveButton status="dirty" onSave={() => {}} />;
 
-import { Accordion, SettingsSection, PropertyRow, NumericStepper, FontInventoryRow, FontPicker, ChoiceCards, ResponsiveActionDialog, DocumentToolbar, SidebarPeek, RevisionTimeline, FileDropRegion, FileDropZone } from "@unownone/destiny";
-<Accordion type="multiple"><SettingsSection value="typography" title="Typography" summary="Inter · 10 pt"><PropertyRow label="Body size"><NumericStepper label="Body size" min={8} max={24} value={10} step={0.5} unit="pt" onChange={v=>v.toFixed(1)}/></PropertyRow><FontInventoryRow family="Inter"/><FontPicker families={["Inter"]} value="Inter" allowInherit={false} onChange={family=>family?.trim()}/></SettingsSection></Accordion>;
-<ChoiceCards label="Format" choices={[{value:"pdf",label:"PDF"}]} value="pdf" onValueChange={v=>v.trim()}/>;
-<ResponsiveActionDialog open={false} onOpenChange={()=>{}} title="Export" footer={<Button>Download</Button>}><Input/></ResponsiveActionDialog>;
-<DocumentToolbar title="Document" status="Saved"><Button>Export</Button></DocumentToolbar>;
-<SidebarPeek open={false} onOpenChange={()=>{}} trigger={<Button>Folders</Button>} title="Folders"><Button>Main</Button></SidebarPeek>;
-<RevisionTimeline groups={[{label:"Today",entries:[{id:"v1",title:"v1",time:"9:00",tone:"current"}]}]} selected="v1" onSelect={id=>id.trim()}/>;
-<FileDropRegion accept=".pdf" onFiles={files=>files.map(f=>f.name)}><FileDropZone title="Import" variant="large"/></FileDropRegion>;
+import {
+  Accordion,
+  SettingsSection,
+  PropertyRow,
+  NumericStepper,
+  FontInventoryRow,
+  ChoiceCards,
+  ResponsiveActionDialog,
+  DocumentToolbar,
+  SidebarPeek,
+  RevisionTimeline,
+  FileDropRegion,
+  FileDropZone,
+} from "@unownone/destiny";
+<Accordion type="multiple">
+  <SettingsSection
+    value="typography"
+    title="Typography"
+    summary="Inter · 10 pt"
+  >
+    <PropertyRow label="Body size">
+      <NumericStepper
+        label="Body size"
+        min={8}
+        max={24}
+        value={10}
+        step={0.5}
+        unit="pt"
+        onChange={(v) => v.toFixed(1)}
+      />
+    </PropertyRow>
+    <FontInventoryRow family="Inter" />
+    <FontPicker
+      families={["Inter"]}
+      value="Inter"
+      allowInherit={false}
+      onChange={(family) => family?.trim()}
+    />
+  </SettingsSection>
+</Accordion>;
+<ChoiceCards
+  label="Format"
+  choices={[{ value: "pdf", label: "PDF" }]}
+  value="pdf"
+  onValueChange={(v) => v.trim()}
+/>;
+<ResponsiveActionDialog
+  open={false}
+  onOpenChange={() => {}}
+  title="Export"
+  footer={<Button>Download</Button>}
+>
+  <Input />
+</ResponsiveActionDialog>;
+<DocumentToolbar title="Document" status="Saved">
+  <Button>Export</Button>
+</DocumentToolbar>;
+<SidebarPeek
+  open={false}
+  onOpenChange={() => {}}
+  trigger={<Button>Folders</Button>}
+  title="Folders"
+>
+  <Button>Main</Button>
+</SidebarPeek>;
+<RevisionTimeline
+  groups={[
+    {
+      label: "Today",
+      entries: [{ id: "v1", title: "v1", time: "9:00", tone: "current" }],
+    },
+  ]}
+  selected="v1"
+  onSelect={(id) => id.trim()}
+/>;
+<FileDropRegion accept=".pdf" onFiles={(files) => files.map((f) => f.name)}>
+  <FileDropZone title="Import" variant="large" />
+</FileDropRegion>;

@@ -208,7 +208,9 @@
   z-index: 51;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  --action-rest: translate(-50%, -50%);
+  --action-offscreen: translate(-50%, calc(-50% + 8px));
+  transform: var(--action-rest);
   width: min(440px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   background: var(--background);
@@ -265,10 +267,10 @@
   animation: destiny-fade-out 180ms ease-in;
 }
 [data-slot="responsive-action-dialog"][data-state="open"] {
-  animation: destiny-fade-in 180ms ease-out;
+  animation: destiny-action-enter 200ms ease-out;
 }
 [data-slot="responsive-action-dialog"][data-state="closed"] {
-  animation: destiny-fade-out 180ms ease-in;
+  animation: destiny-action-exit 180ms ease-in;
 }
 @keyframes destiny-fade-in {
   from {
@@ -510,16 +512,11 @@
     top: auto;
     left: 0;
     bottom: 0;
-    transform: none;
+    --action-rest: translateY(0);
+    --action-offscreen: translateY(100%);
     width: 100%;
     max-height: calc(100dvh - 24px);
     border-radius: 10px 10px 0 0;
-  }
-  [data-slot="responsive-action-dialog"][data-state="open"] {
-    animation: destiny-action-slide-in 200ms ease-out;
-  }
-  [data-slot="responsive-action-dialog"][data-state="closed"] {
-    animation: destiny-action-slide-out 180ms ease-in;
   }
   [data-slot="responsive-action-footer"] {
     padding-bottom: max(12px, env(safe-area-inset-bottom));
@@ -538,20 +535,20 @@
     min-height: 40px;
   }
 }
-@keyframes destiny-action-slide-in {
+@keyframes destiny-action-enter {
   from {
-    transform: translateY(100%);
+    transform: var(--action-offscreen);
   }
   to {
-    transform: translateY(0);
+    transform: var(--action-rest);
   }
 }
-@keyframes destiny-action-slide-out {
+@keyframes destiny-action-exit {
   from {
-    transform: translateY(0);
+    transform: var(--action-rest);
   }
   to {
-    transform: translateY(100%);
+    transform: var(--action-offscreen);
   }
 }
 @media (prefers-reduced-motion: reduce) {
