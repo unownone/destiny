@@ -4,6 +4,12 @@ import * as D from "./ui";
 import { EditorPrimitiveDemo } from "./editor-gallery";
 import { Search, Plus, ArrowUpRight, Paperclip, Star } from "lucide-react";
 
+
+function CodeBlockDemo() {
+  useEffect(() => { D.initCodeBlocks(); }, []);
+  return <D.CodeBlock label="Shell" code="npx skills@latest add unownone/skills" />;
+}
+
 const cities = ["Berlin", "London", "Melbourne", "Tokyo"];
 const roles = [
   { name: "Design", value: 18 },
@@ -1212,6 +1218,7 @@ const groups: Record<string, Demo[]> = {
     ],
   ],
   Feedback: [
+    ["CodeBlock", "Selectable code with an accessible copy action.", <CodeBlockDemo />],
     [
       "Badge",
       "Compact labels for persistent state.",

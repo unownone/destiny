@@ -174,3 +174,7 @@ rendering or persistence API. Resume AI remains responsible for its structured
 rich-text runs, typography inheritance, renderer fidelity, lock semantics and
 exact saved revisions. No editor mutation or external call happens inside the
 shared library.
+
+## Copyable code blocks
+
+Use `CodeBlock` for selectable commands or code. Pass `code`, a concise `label`, and an optional accessible `copyLabel`. In browser entry points, call `initCodeBlocks()` after rendering to enable copying. Without JavaScript the text remains selectable and the copy control is hidden; failures are announced with manual-copy guidance.

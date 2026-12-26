@@ -1293,3 +1293,9 @@ button:enabled {
     stroke-dasharray: none;
   }
 }
+
+[data-slot="code-block"] { border: 1px solid var(--border); border-radius: var(--radius); background: var(--secondary); color: var(--foreground); overflow: hidden; }
+[data-slot="code-block-header"] { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; border-bottom: 1px solid var(--border); font-size: .75rem; font-weight: 600; }
+[data-slot="code-block"] pre { margin: 0; padding: .9rem; overflow-x: auto; font: .875rem/1.5 ui-monospace, monospace; white-space: pre; }
+[data-slot="code-block"] [hidden] { display: none; }
+.destiny-code-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

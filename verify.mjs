@@ -88,7 +88,11 @@ try {
   await click("Components");
   const filter = page.getByRole("searchbox", { name: "Search components" });
   await filter.waitFor();
-  assert.equal(await page.locator("[data-demo]").count(), 84);
+  assert.equal(await page.locator("[data-demo]").count(), 85);
+  await filter.fill("CodeBlock");
+  await page.getByRole("button", {name:"Copy code"}).click();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "npx skills@latest add unownone/skills");
+  await page.getByRole("status").filter({hasText:"Copied to clipboard."}).waitFor();
   await filter.fill("multi select");
   await page.locator("[data-demo=Button]").waitFor({ state: "detached" });
   assert.equal(await page.locator("[data-demo]").count(), 1);
