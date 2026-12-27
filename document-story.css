@@ -1,0 +1,13 @@
+.destiny-document-scene { display:grid; gap:20px; min-width:0; }
+.destiny-document-frame { margin:0; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); overflow:hidden; border:1px solid var(--border); background:var(--secondary); }
+.destiny-document-content { min-width:0; padding:clamp(16px,3vw,32px); }
+.destiny-document-frame figcaption { display:flex; flex-direction:column; justify-content:center; align-items:start; gap:12px; padding:clamp(20px,3vw,40px); color:var(--foreground); text-align:left; }
+.destiny-document-frame figcaption strong { font-size:1.4rem; }
+.destiny-document-frame figcaption span, .destiny-document-frame figcaption small { color:var(--muted-foreground); }
+.destiny-branch { margin:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:24px; align-items:center; padding:clamp(20px,3vw,36px); background:var(--secondary); border:1px solid var(--border); }
+.destiny-branch-source, .destiny-branch li { display:flex; flex-direction:column; gap:6px; background:var(--background); border:1px solid var(--border); padding:20px; text-align:left; min-width:0; }
+.destiny-branch-source span, .destiny-branch li span, .destiny-branch-relation, .destiny-branch figcaption { color:var(--muted-foreground); }
+.destiny-branch ul { list-style:none; display:grid; gap:12px; padding:0; margin:8px 0 0; }
+.destiny-branch-relation { font-size:.8rem; }
+.destiny-branch figcaption { grid-column:1/-1; text-align:left; }
+@media (max-width: 640px) { .destiny-document-frame, .destiny-branch { grid-template-columns:1fr; } .destiny-branch figcaption { grid-column:auto; } }

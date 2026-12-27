@@ -4,6 +4,7 @@
 @import "./fields.css";
 @import "./editor-controls.css";
 @import "./workspace-controls.css";
+@import "./document-story.css";
 @source "./ui";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {

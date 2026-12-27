@@ -1,13 +1,13 @@
 {
   "name": "@unownone/destiny",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Shared React components and scoped light and dark themes for unownone products",
   "scripts": {
     "lib": "tsc && tailwindcss -i tokens.css -o dist/style.css && node scope.mjs",
     "dev": "npm run lib && vite",
     "check": "tsc -p gallery.json",
     "build": "npm run lib && npm run check && vite build --outDir site",
-    "test": "node audit-ui.test.mjs && node verify.mjs",
+    "test": "node audit-ui.test.mjs && node verify.mjs && node verify-document-story.mjs",
     "consumer": "bash consumer.sh",
     "prepack": "npm run lib",
     "preview:upload": "npm run build && wrangler preview",

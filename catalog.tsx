@@ -345,6 +345,15 @@ function LoopDemo() {
     />
   );
 }
+function DocumentSceneDemo() {
+  return <D.DocumentScene label="Document example" caption="Illustrative example" steps={[
+    {id:"draft", label:"Draft", detail:"Start with a document", description:"A first version is ready to edit.", scene:<div style={{padding:24, background:"var(--background)", border:"1px solid var(--border)"}}><strong>Sample document</strong><p>Experience and selected projects</p></div>},
+    {id:"tailor", label:"Tailor", detail:"Make a variation", description:"A variation highlights relevant work.", scene:<div style={{padding:24, background:"var(--background)", border:"1px solid var(--border)"}}><strong>Tailored document</strong><p>Selected projects and experience</p></div>},
+  ]} />;
+}
+function BranchSceneDemo() {
+  return <D.BranchScene label="Independent variations" source={{id:"original",label:"Original document",detail:"Remains unchanged"}} branches={[{id:"one",label:"Platform role",detail:"A private variation"},{id:"two",label:"Product role",detail:"Another private variation"}]} caption="Illustrative example" />;
+}
 const pipelineSources: D.FlowPipelineNode[] = [
   {
     id: "chatgpt",
@@ -1501,6 +1510,8 @@ const groups: Record<string, Demo[]> = {
       "Numbered product loop with an active step and filling connectors.",
       <LoopDemo />,
     ],
+    ["DocumentScene", "Connect a numbered workflow to illustrative document states.", <DocumentSceneDemo />],
+    ["BranchScene", "Show a source and its independent variations.", <BranchSceneDemo />],
     [
       "FlowPipeline",
       "MCP clients wired into a hub and worker lanes. Grove light and dark.",

@@ -4,7 +4,7 @@ A shared React library and local reference for Resume AI and JobOS. Start with [
 
 ## Component catalog
 
-Browse the [78 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. Open **Icons** to search product and brand marks, switch sizes, and copy JSX. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
+Browse the [87 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. Open **Icons** to search product and brand marks, switch sizes, and copy JSX. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
 
 Text inputs and textareas use a single two-pixel stroke within the field bounds on focus. An invalid control keeps its error color. Forced-color mode uses the system highlight. Pair errors with visible text linked via aria-describedby.
 
@@ -178,3 +178,7 @@ shared library.
 ## Copyable code blocks
 
 Use `CodeBlock` for selectable commands or code. Pass `code`, a concise `label`, and an optional accessible `copyLabel`. In browser entry points, call `initCodeBlocks()` after rendering to enable copying. Without JavaScript the text remains selectable and the copy control is hidden; failures are announced with manual-copy guidance.
+
+## Document stories
+
+`DocumentScene` connects consumer-provided scene content to `LoopStrip` steps. It supports controlled `value` and `onValueChange` or an uncontrolled `defaultValue`, renders a readable initial state on the server, and does not edit or upload documents. Use fictional content and an explicit caption for illustrative scenes. `BranchScene` presents one source and an ordered list of related outputs; labels and content belong to the consumer. Both collapse to one column on narrow screens and have no autoplay.

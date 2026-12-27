@@ -207,3 +207,7 @@ import {
 <FileDropRegion accept=".pdf" onFiles={(files) => files.map((f) => f.name)}>
   <FileDropZone title="Import" variant="large" />
 </FileDropRegion>;
+
+import {DocumentScene, BranchScene} from "@unownone/destiny";
+<DocumentScene label="Example" steps={[{id:"one",label:"Start",description:"A draft",scene:<p>Example</p>}]} onValueChange={(index) => index.toFixed()} />;
+<BranchScene label="Variations" source={{id:"a",label:"Original"}} branches={[{id:"b",label:"Copy"}]} />;
