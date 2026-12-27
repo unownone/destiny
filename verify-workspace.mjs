@@ -124,10 +124,142 @@ export async function verifyWorkspace(page) {
       })),
       [],
     );
+    const actionOverlap = await dialog.evaluate((el) => {
+      const overlaps = (a, b) =>
+        a.left < b.right - 1 &&
+        a.right > b.left + 1 &&
+        a.top < b.bottom - 1 &&
+        a.bottom > b.top + 1;
+      const close = el
+        .querySelector("[data-slot=responsive-action-header] button")
+        ?.getBoundingClientRect();
+      const title = el
+        .querySelector("[data-slot=responsive-action-header] h2")
+        ?.getBoundingClientRect();
+      const desc = el
+        .querySelector("[data-slot=responsive-action-header] p")
+        ?.getBoundingClientRect();
+      const issues = [];
+      if (close && title && overlaps(close, title))
+        issues.push("close overlaps title");
+      if (close && desc && overlaps(close, desc))
+        issues.push("close overlaps description");
+      const check = el
+        .querySelector("[data-slot=choice-card][data-selected=true] .destiny-choice-check")
+        ?.getBoundingClientRect();
+      const strong = el
+        .querySelector("[data-slot=choice-card][data-selected=true] strong")
+        ?.getBoundingClientRect();
+      if (check && strong && overlaps(check, strong))
+        issues.push("choice check overlaps label");
+      return issues;
+    });
+    assert.deepEqual(actionOverlap, []);
     await dialog.getByRole("radio", { name: "PDF" }).focus();
     await page.keyboard.press("Space");
     await dialog.getByRole("button", { name: "Close", exact: true }).click();
     await dialog.waitFor({ state: "detached" });
+    await demo.getByRole("button", { name: "Review import", exact: true }).click();
+    const review = page.locator("[data-slot=split-review-dialog]");
+    await review.waitFor();
+    await page.waitForTimeout(260);
+    const reviewBox = await review.boundingBox();
+    assert(
+      reviewBox &&
+        reviewBox.x >= -1 &&
+        reviewBox.x + reviewBox.width <= width + 1 &&
+        reviewBox.y >= -1 &&
+        reviewBox.y + reviewBox.height <= 901,
+      "split review dialog out of viewport at " + width,
+    );
+    await review
+      .getByRole("textbox", { name: "Imported name" })
+      .fill("Checked resume");
+    const reviewScrollCheck = await review.evaluate((el) => {
+      const ctrl = el.querySelector("[data-slot=split-review-controls]");
+      if (ctrl) ctrl.scrollTop = ctrl.scrollHeight;
+      const overlaps = (a, b) =>
+        a.left < b.right - 1 &&
+        a.right > b.left + 1 &&
+        a.top < b.bottom - 1 &&
+        a.bottom > b.top + 1;
+      const issues = [];
+      const heading = el
+        .querySelector("[data-slot=split-review-heading]")
+        ?.getBoundingClientRect();
+      const close = el
+        .querySelector("[data-slot=split-review-close]")
+        ?.getBoundingClientRect();
+      const footer = el
+        .querySelector("[data-slot=split-review-footer]")
+        ?.getBoundingClientRect();
+      const preview = el
+        .querySelector("[data-slot=split-review-preview]")
+        ?.getBoundingClientRect();
+      const controls = ctrl?.getBoundingClientRect();
+      const tabs = el
+        .querySelector("[data-slot=split-review-tabs]")
+        ?.getBoundingClientRect();
+      if (heading && close && overlaps(heading, close))
+        issues.push("review close overlaps heading");
+      if (footer && controls && controls.height > 0 && controls.bottom > footer.top + 1)
+        issues.push("controls overlap footer");
+      if (footer && preview && preview.height > 0 && preview.bottom > footer.top + 1)
+        issues.push("preview overlaps footer");
+      if (
+        preview &&
+        controls &&
+        preview.width > 0 &&
+        controls.width > 0 &&
+        overlaps(preview, controls)
+      )
+        issues.push("preview overlaps controls");
+      if (tabs && tabs.height > 0 && controls && controls.height > 0 && tabs.bottom > controls.top + 1)
+        issues.push("tabs overlap controls");
+      if (el.scrollWidth > el.clientWidth + 1)
+        issues.push("horizontal overflow in split review dialog");
+      return issues;
+    });
+    assert.deepEqual(reviewScrollCheck, []);
+    const notesTrigger = review.getByRole("button", { name: /Source notes/ });
+    await notesTrigger.click();
+    await page.waitForTimeout(250);
+    assert.equal(await notesTrigger.getAttribute("aria-expanded"), "true");
+    if (width < 768) {
+      await review.getByRole("button", { name: "Preview", exact: true }).click();
+      assert(
+        await review
+          .locator("[data-slot=split-review-preview]")
+          .evaluate((el) => getComputedStyle(el).display !== "none"),
+      );
+      await review.getByRole("button", { name: "Review", exact: true }).click();
+    }
+    await page.setViewportSize({
+      width: width === 1280 ? 390 : 1280,
+      height: 900,
+    });
+    assert.equal(
+      await review.getByRole("textbox", { name: "Imported name" }).inputValue(),
+      "Checked resume",
+    );
+    await page.setViewportSize({ width, height: 900 });
+    const reviewAxe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    assert.deepEqual(
+      reviewAxe.violations.map((v) => ({
+        id: v.id,
+        nodes: v.nodes.map((n) => n.target),
+      })),
+      [],
+    );
+    await page.keyboard.press("Escape");
+    await review.waitFor({ state: "detached" });
+    assert(
+      await demo
+        .getByRole("button", { name: "Review import", exact: true })
+        .evaluate((el) => document.activeElement === el),
+    );
     await demo.locator("[data-slot=revision-select]").nth(1).click();
     assert.equal(
       await demo

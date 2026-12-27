@@ -86,7 +86,7 @@
 | --- | --- |
 | `CodeBlock` | Selectable code with an accessible copy action. |
 | `Badge` | Compact labels for persistent state. |
-| `Alert` | Use destructive for errors. |
+| `Alert` | Use warning for actionable issues and destructive for errors. |
 | `Toaster` | Transient confirmation via Sonner. |
 | `Spinner` | Indeterminate activity. |
 | `Skeleton` | Preserve layout while loading. |
@@ -219,6 +219,6 @@
 | [queue-lease](ui/queue-lease.tsx) | `QueueWorker`, `QueueLeaseItem`, `LeaseTimer`, `QueueLease` |
 | [stage-board](ui/stage-board.tsx) | `StageColumn`, `StageCard`, `StageBoard` |
 | [editor-controls](ui/editor-controls.tsx) | `CompactField`, `BlockActionMenu`, `EditorSaveButton`, `SelectionToolbar`, `ResponsiveInspector`, `FontPicker`, `CompactFieldProps`, `EditorAction`, `ResponsiveInspectorProps`, `FontPickerProps` |
-| [workspace-controls](ui/workspace-controls.tsx) | `SettingsSection`, `PropertyRow`, `NumericStepper`, `FontInventoryRow`, `ChoiceCards`, `ResponsiveActionDialog`, `DocumentToolbar`, `SidebarPeek`, `RevisionTimeline`, `FileDropRegion`, `FileDropZone`, `ChoiceCard`, `RevisionTimelineEntry`, `RevisionTimelineGroup` |
+| [workspace-controls](ui/workspace-controls.tsx) | `SettingsSection`, `PropertyRow`, `NumericStepper`, `FontInventoryRow`, `ChoiceCards`, `ResponsiveActionDialog`, `DocumentToolbar`, `SidebarPeek`, `RevisionTimeline`, `FileDropRegion`, `FileDropZone`, `StepProgress`, `KeyValueList`, `DisclosureRow`, `SplitReviewDialog`, `ChoiceCard`, `RevisionTimelineEntry`, `RevisionTimelineGroup`, `StepProgressStatus`, `StepProgressItem`, `KeyValueItem` |
 | [code-block](ui/code-block.tsx) | `CodeBlock`, `initCodeBlocks` |
 | [document-story](ui/document-story.tsx) | `DocumentScene`, `BranchScene`, `DocumentSceneStep`, `BranchSceneNode` |

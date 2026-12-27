@@ -208,6 +208,24 @@ button:enabled {
   border-color: var(--foreground);
   box-shadow: var(--action-depth);
 }
+[data-slot="alert"][data-variant="warning"] {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 8%, var(--background));
+  color: var(--signal);
+  box-shadow: none;
+}
+[data-slot="alert"][data-variant="warning"] [data-slot="alert-description"] {
+  color: var(--foreground);
+}
+[data-slot="alert"][data-variant="destructive"] {
+  border-color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 8%, var(--background));
+  color: var(--destructive);
+  box-shadow: none;
+}
+[data-slot="alert"][data-variant="destructive"] [data-slot="alert-description"] {
+  color: var(--foreground);
+}
 :is([data-slot="checkbox"], [data-slot="radio-group-item"]):not([aria-invalid="true"], :disabled, :focus-visible) {
   border-color: var(--foreground);
 }

@@ -1251,11 +1251,21 @@ const groups: Record<string, Demo[]> = {
     ],
     [
       "Alert",
-      "Use destructive for errors.",
-      <D.Alert>
-        <D.AlertTitle>Review complete</D.AlertTitle>
-        <D.AlertDescription>Two suggestions available.</D.AlertDescription>
-      </D.Alert>,
+      "Use warning for actionable issues and destructive for errors.",
+      <div className="grid gap-3">
+        <D.Alert>
+          <D.AlertTitle>Review complete</D.AlertTitle>
+          <D.AlertDescription>Two suggestions available.</D.AlertDescription>
+        </D.Alert>
+        <D.Alert variant="warning">
+          <D.AlertTitle>Link needs confirmation</D.AlertTitle>
+          <D.AlertDescription>Verify the destination URL before importing.</D.AlertDescription>
+        </D.Alert>
+        <D.Alert variant="destructive">
+          <D.AlertTitle>Could not read file</D.AlertTitle>
+          <D.AlertDescription>Choose a PDF, TeX, ZIP, or evidence JSON file.</D.AlertDescription>
+        </D.Alert>
+      </div>,
     ],
     [
       "Toaster",
