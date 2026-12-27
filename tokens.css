@@ -168,7 +168,7 @@ button:enabled {
   min-height: 44px;
   box-shadow: var(--action-depth);
 }
-[data-slot="button"]:enabled:active:is([data-variant="default"], [data-variant="outline"]):is([data-size="default"], [data-size="lg"]) {
+[data-slot="button"]:not(:disabled):not([aria-disabled="true"]):active:is([data-variant="default"], [data-variant="outline"]):is([data-size="default"], [data-size="lg"]) {
   box-shadow: none;
   transform: translate(2px, 2px);
 }
@@ -300,6 +300,7 @@ button:enabled {
 
 /* Editorial showcase: slothUI card anatomy on Destiny surfaces. */
 .destiny-editorial {
+  --editorial-gap: clamp(24px, 2.5vw, 36px);
   display: grid;
   gap: 28px;
   color: var(--foreground);
@@ -400,16 +401,16 @@ button:enabled {
 }
 .destiny-editorial [data-slot="carousel-content"] > div {
   margin-left: 0;
-  gap: 22px;
+  gap: var(--editorial-gap);
 }
 .destiny-editorial [data-slot="carousel-item"] {
-  flex: 0 0 calc((100% - 44px) / 3);
+  flex: 0 0 calc((100% - 2 * var(--editorial-gap)) / 3);
   padding-left: 0;
   min-width: 0;
 }
 .destiny-editorial-rail {
   display: flex;
-  gap: 22px;
+  gap: var(--editorial-gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -417,7 +418,7 @@ button:enabled {
 }
 .destiny-editorial-rail::-webkit-scrollbar { display: none; }
 .destiny-editorial-rail > * {
-  flex: 0 0 calc((100% - 44px) / 3);
+  flex: 0 0 calc((100% - 2 * var(--editorial-gap)) / 3);
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -603,7 +604,7 @@ button:enabled {
   }
   .destiny-editorial [data-slot="carousel-item"],
   .destiny-editorial-rail > * {
-    flex-basis: calc((100% - 22px) / 2);
+    flex-basis: calc((100% - var(--editorial-gap)) / 2);
   }
 }
 @media (max-width: 560px) {

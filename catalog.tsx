@@ -733,6 +733,7 @@ const groups: Record<string, Demo[]> = {
             </D.Button>
           ))}
           <D.Button disabled>Disabled</D.Button>
+          <D.Button asChild><a href="#Components">Button link</a></D.Button>
         </div>
         <div className="row">
           {(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (

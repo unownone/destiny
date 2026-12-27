@@ -93,6 +93,14 @@ try {
   await page.getByRole("button", {name:"Copy code"}).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "npx skills@latest add unownone/skills");
   await page.getByRole("status").filter({hasText:"Copied to clipboard."}).waitFor();
+  await filter.fill("Button");
+  const buttonLink = page.getByRole("link", { name: "Button link" });
+  await buttonLink.scrollIntoViewIfNeeded();
+  await buttonLink.hover();
+  await page.mouse.down();
+  await page.waitForTimeout(200);
+  assert.notEqual(await buttonLink.evaluate(el => getComputedStyle(el).transform), "none");
+  await page.mouse.up();
   await filter.fill("multi select");
   await page.locator("[data-demo=Button]").waitFor({ state: "detached" });
   assert.equal(await page.locator("[data-demo]").count(), 1);
