@@ -1372,3 +1372,39 @@ button:enabled {
     transition: none !important;
   }
 }
+.destiny-metric-value .destiny-animated-counter {
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.destiny-metric-loading {
+  margin-block: 14px;
+  width: 72px;
+  height: 12px;
+  border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--secondary) 30%, var(--border) 50%, var(--secondary) 70%);
+  background-size: 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .destiny-metric-loading {
+    animation: destiny-calculating 1.2s ease-in-out infinite;
+  }
+}
+@keyframes destiny-calculating {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+.destiny-metric-hint {
+  min-height: 44px;
+  max-width: 100%;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.destiny-metric-hint:is(:hover, [data-state="open"]) [data-slot="badge"] {
+  background: var(--highlight);
+}
+.destiny-metric-hint [data-slot="badge"] {
+  min-height: 28px;
+  padding-inline: 6px;
+}
+.destiny-usage-dial { flex-shrink: 0; }

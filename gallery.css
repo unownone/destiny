@@ -505,3 +505,15 @@ textarea {
   width: 100%;
   max-width: 700px;
 }
+.metric-examples > button { grid-column: 1 / -1; justify-self: start; }
+.usage-trigger[data-slot="button"] { min-height: 44px; }
+.usage-trigger .destiny-usage-dial { width: 28px; height: 28px; }
+.usage-example [role="timer"] { font-variant-numeric: tabular-nums; }
+.usage-example [data-slot="dialog-close"] {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  top: 4px;
+  right: 4px;
+}

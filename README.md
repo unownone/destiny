@@ -4,7 +4,7 @@ A shared React library and local reference for Resume AI and JobOS. Start with [
 
 ## Component catalog
 
-Browse the [88 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. Open **Icons** to search product and brand marks, switch sizes, and copy JSX. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
+Browse the [89 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. Open **Icons** to search product and brand marks, switch sizes, and copy JSX. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
 
 Text inputs and textareas use a single two-pixel stroke within the field bounds on focus. An invalid control keeps its error color. Forced-color mode uses the system highlight. Pair errors with visible text linked via aria-describedby.
 
@@ -199,3 +199,13 @@ breakdown with a disclosure label, uniquely labelled items and an optional
 description. Each card expands independently. For pending or unavailable
 results, pass a state and status instead of a value. Zero remains visible.
 Applications supply formatted values, scoring rules and provenance.
+
+Each breakdown item includes an explanation, exposed by a focusable badge.
+Pending cards show a shimmer without a number. Whole numeric values count up
+from zero on reveal. Reduced motion shows the result directly. Pass strings
+for formatted values that must stay static. Use **Replay calculation** in the
+gallery to exercise the transition.
+
+Use **UsageDial** with the remaining value, maximum and accessible label.
+Pair it with visible text such as “4/5 credits left”. Account balances, reset
+times and charge receipts belong to the consuming application.

@@ -90,7 +90,7 @@ try {
   await click("Components");
   const filter = page.getByRole("searchbox", { name: "Search components" });
   await filter.waitFor();
-  assert.equal(await page.locator("[data-demo]").count(), 88);
+  assert.equal(await page.locator("[data-demo]").count(), 89);
   await filter.fill("CodeBlock");
   await page.getByRole("button", {name:"Copy code"}).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "npx skills@latest add unownone/skills");
