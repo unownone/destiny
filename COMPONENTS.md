@@ -1,6 +1,6 @@
 # Destiny component inventory
 
-84 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
+85 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
 
 ## Contextual editing
 
@@ -84,6 +84,7 @@
 
 | Component | Usage |
 | --- | --- |
+| `CodeBlock` | Selectable code with an accessible copy action. |
 | `Badge` | Compact labels for persistent state. |
 | `Alert` | Use destructive for errors. |
 | `Toaster` | Transient confirmation via Sonner. |
@@ -216,7 +217,8 @@
 | [queue-lease](ui/queue-lease.tsx) | `QueueWorker`, `QueueLeaseItem`, `LeaseTimer`, `QueueLease` |
 | [stage-board](ui/stage-board.tsx) | `StageColumn`, `StageCard`, `StageBoard` |
 | [editor-controls](ui/editor-controls.tsx) | `CompactField`, `BlockActionMenu`, `EditorSaveButton`, `SelectionToolbar`, `ResponsiveInspector`, `FontPicker`, `CompactFieldProps`, `EditorAction`, `ResponsiveInspectorProps`, `FontPickerProps` |
-
+| [workspace-controls](ui/workspace-controls.tsx) | `SettingsSection`, `PropertyRow`, `NumericStepper`, `FontInventoryRow`, `ChoiceCards`, `ResponsiveActionDialog`, `DocumentToolbar`, `SidebarPeek`, `RevisionTimeline`, `FileDropRegion`, `FileDropZone`, `ChoiceCard`, `RevisionTimelineEntry`, `RevisionTimelineGroup` |
+| [code-block](ui/code-block.tsx) | `CodeBlock`, `initCodeBlocks` |
 ## Workspace compositions
 
 These are presentation controls, not resume-specific state or persistence.

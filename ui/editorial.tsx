@@ -160,7 +160,7 @@ export function EditorialShowcase({
                 aria-label={label + " progress"}
               />
               <p className="destiny-editorial-status">
-                {Math.min(index + 1, items.length)} of {items.length}
+                {Math.min(index + 1, count)} of {count}
               </p>
               <div className="destiny-editorial-controls">
                 <Button

@@ -75,3 +75,4 @@ export * from "./queue-lease.js";
 export * from "./stage-board.js";
 export * from "./editor-controls.js";
 export * from "./workspace-controls.js";
+export * from "./code-block.js";
