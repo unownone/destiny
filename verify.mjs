@@ -1,3 +1,4 @@
+import { verifyMetrics } from "./verify-metrics.mjs";
 import { verifyWorkspace } from "./verify-workspace.mjs";
 import { verifyEditor } from "./verify-editor.mjs";
 import { verifyControls } from "./verify-controls.mjs";
@@ -85,10 +86,11 @@ try {
       await page.locator(".theme").click();
     }
   }
+  await verifyMetrics(browser, server.resolvedUrls.local[0]);
   await click("Components");
   const filter = page.getByRole("searchbox", { name: "Search components" });
   await filter.waitFor();
-  assert.equal(await page.locator("[data-demo]").count(), 87);
+  assert.equal(await page.locator("[data-demo]").count(), 89);
   await filter.fill("CodeBlock");
   await page.getByRole("button", {name:"Copy code"}).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "npx skills@latest add unownone/skills");

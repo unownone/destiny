@@ -1,6 +1,6 @@
 # Destiny component inventory
 
-87 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
+89 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
 
 ## Contextual editing
 
@@ -97,6 +97,8 @@
 
 | Component | Usage |
 | --- | --- |
+| `MetricReadout` | Show independent values with optional breakdowns. Illustrative data. |
+| `UsageDial` | Show an allowance. Open Profile for a sample credit reset countdown. |
 | `Table` | Semantic rows and headers. |
 | `DataTable` | Sort by clicking a column header. |
 | `BarChart` | Compare magnitudes alongside their numbers. |
@@ -152,6 +154,7 @@
 | [textarea](ui/textarea.tsx) | `Textarea` |
 | [record-list](ui/record-list.tsx) | `RecordList` |
 | [accordion](ui/accordion.tsx) | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent` |
+| [metric-readout](ui/metric-readout.tsx) | `MetricReadout`, `MetricReadoutProps` |
 | [alert-dialog](ui/alert-dialog.tsx) | `AlertDialog`, `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogMedia`, `AlertDialogOverlay`, `AlertDialogPortal`, `AlertDialogTitle`, `AlertDialogTrigger` |
 | [aspect-ratio](ui/aspect-ratio.tsx) | `AspectRatio` |
 | [attachment](ui/attachment.tsx) | `Attachment`, `AttachmentGroup`, `AttachmentMedia`, `AttachmentContent`, `AttachmentTitle`, `AttachmentDescription`, `AttachmentActions`, `AttachmentAction`, `AttachmentTrigger` |
@@ -222,3 +225,4 @@
 | [workspace-controls](ui/workspace-controls.tsx) | `SettingsSection`, `PropertyRow`, `NumericStepper`, `FontInventoryRow`, `ChoiceCards`, `ResponsiveActionDialog`, `DocumentToolbar`, `SidebarPeek`, `RevisionTimeline`, `FileDropRegion`, `FileDropZone`, `StepProgress`, `KeyValueList`, `DisclosureRow`, `SplitReviewDialog`, `ChoiceCard`, `RevisionTimelineEntry`, `RevisionTimelineGroup`, `StepProgressStatus`, `StepProgressItem`, `KeyValueItem` |
 | [code-block](ui/code-block.tsx) | `CodeBlock`, `initCodeBlocks` |
 | [document-story](ui/document-story.tsx) | `DocumentScene`, `BranchScene`, `DocumentSceneStep`, `BranchSceneNode` |
+| [usage-dial](ui/usage-dial.tsx) | `UsageDial`, `UsageDialProps` |

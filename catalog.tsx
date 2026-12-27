@@ -4,10 +4,204 @@ import * as D from "./ui";
 import { EditorPrimitiveDemo } from "./editor-gallery";
 import { Search, Plus, ArrowUpRight, Paperclip, Star } from "lucide-react";
 
+function UsageExample() {
+  const [scenario, setScenario] = useState("member");
+  const guest = scenario === "guest";
+  const [now, setNow] = useState(Date.now);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const refresh = () => setNow(Date.now());
+    const timer = setInterval(refresh, 1000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [open]);
+  const day = 86_400_000;
+  const [sampleDay] = useState(() => Math.floor(now / day));
+  const currentDay = Math.floor(now / day);
+  const remaining =
+    currentDay !== sampleDay || scenario === "signed-in"
+      ? 5
+      : scenario === "empty"
+        ? 0
+        : 4;
+  const seconds = Math.ceil(((currentDay + 1) * day - now) / 1000);
+  return (
+    <>
+      <D.NativeSelect
+        aria-label="Allowance example"
+        value={scenario}
+        onChange={(event) => setScenario(event.target.value)}
+      >
+        <D.NativeSelectOption value="member">Member</D.NativeSelectOption>
+        <D.NativeSelectOption value="guest">
+          Guest trial used
+        </D.NativeSelectOption>
+        <D.NativeSelectOption value="empty">
+          Daily limit reached
+        </D.NativeSelectOption>
+        <D.NativeSelectOption value="signed-in">
+          After sign-in
+        </D.NativeSelectOption>
+      </D.NativeSelect>
+      <D.Dialog
+        open={open}
+        onOpenChange={(next) => {
+          setNow(Date.now());
+          setOpen(next);
+        }}
+      >
+        <D.DialogTrigger asChild>
+          <D.Button variant="ghost" className="usage-trigger">
+            {guest ? (
+              "Review allowance"
+            ) : (
+              <>
+                <D.UsageDial label="Credits left" value={remaining} max={5} />
+                Profile · {remaining}/5 credits left
+              </>
+            )}
+          </D.Button>
+        </D.DialogTrigger>
+        <D.DialogContent className="usage-example">
+          {guest ? (
+            <>
+              <D.DialogTitle>Free trial used</D.DialogTitle>
+              <D.DialogDescription>
+                Sign in for five free reviews each day. Keep your draft and this
+                result.
+              </D.DialogDescription>
+              <D.Button onClick={() => setScenario("signed-in")}>
+                Sign in and keep draft
+              </D.Button>
+            </>
+          ) : (
+            <>
+              <D.DialogTitle>{remaining}/5 credits left</D.DialogTitle>
+              <D.DialogDescription>
+                {remaining === 0
+                  ? "Wait until the next refresh for a new hosted review. Cached results and local checks are still free."
+                  : "Shared across web and MCP. One hosted review includes both scores."}
+              </D.DialogDescription>
+              <strong role="timer">
+                Refreshes in {Math.floor(seconds / 3600)}h{" "}
+                {Math.floor(seconds / 60) % 60}m {seconds % 60}s
+              </strong>
+              <div>All five credits refresh daily at 00:00 UTC.</div>
+              <div>
+                Last review ·{" "}
+                {scenario === "signed-in"
+                  ? "Guest trial used"
+                  : "1 credit used"}
+              </div>
+            </>
+          )}
+        </D.DialogContent>
+      </D.Dialog>
+    </>
+  );
+}
+
+function MetricExamples() {
+  const [pending, setPending] = useState(false);
+  useEffect(() => {
+    if (!pending) return;
+    const timer = setTimeout(() => setPending(false), 1600);
+    return () => clearTimeout(timer);
+  }, [pending]);
+  return (
+    <div className="metric-examples">
+      <D.Button
+        variant="outline"
+        disabled={pending}
+        onClick={() => setPending(true)}
+      >
+        Replay calculation
+      </D.Button>
+      {pending ? (
+        <D.MetricReadout
+          label="Resume quality"
+          state="pending"
+          status="Calculating…"
+        />
+      ) : (
+        <D.MetricReadout
+          label="Resume quality"
+          value={82}
+          max={100}
+          breakdown={{
+            label: "Breakdown",
+            items: [
+              {
+                label: "Clarity",
+                explanation:
+                  "How clearly the bullet identifies your work and who used it.",
+                value: 90,
+              },
+              {
+                label: "Impact",
+                explanation:
+                  "How well the bullet shows what changed. Team count shows reach, but not the outcome.",
+                value: 74,
+              },
+            ],
+            description: "Clear ownership. Missing a measured outcome.",
+            defaultOpen: true,
+          }}
+        />
+      )}
+      {pending ? (
+        <D.MetricReadout
+          label="Job match"
+          state="pending"
+          status="Calculating…"
+        />
+      ) : (
+        <D.MetricReadout
+          label="Job match"
+          value={68}
+          max={100}
+          breakdown={{
+            label: "Breakdown",
+            items: [
+              {
+                label: "Delivery",
+                explanation:
+                  "How closely the deployment work matches the job’s release automation requirements.",
+                value: 88,
+              },
+              {
+                label: "Operations",
+                explanation:
+                  "How much evidence supports the on-call requirement. Missing evidence does not mean missing experience.",
+                value: 48,
+              },
+            ],
+            description: "Six teams show reach. On-call scope is unclear.",
+          }}
+        />
+      )}
+      <D.MetricReadout label="Previous result" value={0} status="Outdated" />
+      <D.MetricReadout
+        label="Next result"
+        state="pending"
+        status="Calculating…"
+      />
+      <D.MetricReadout label="Baseline" state="unavailable" status="No data" />
+    </div>
+  );
+}
 
 function CodeBlockDemo() {
-  useEffect(() => { D.initCodeBlocks(); }, []);
-  return <D.CodeBlock label="Shell" code="npx skills@latest add unownone/skills" />;
+  useEffect(() => {
+    D.initCodeBlocks();
+  }, []);
+  return (
+    <D.CodeBlock label="Shell" code="npx skills@latest add unownone/skills" />
+  );
 }
 
 const cities = ["Berlin", "London", "Melbourne", "Tokyo"];
@@ -1295,6 +1489,24 @@ const groups: Record<string, Demo[]> = {
     ],
   ],
   Data: [
+    [
+      "MetricReadout",
+      "Show independent values with optional breakdowns. Illustrative data.",
+      <MetricExamples />,
+    ],
+    [
+      "UsageDial",
+      "Show an allowance. Open Profile for a sample credit reset countdown.",
+      <div className="row">
+        <UsageExample />
+        {[0, 5].map(value => (
+          <div className="row" key={value}>
+            <D.UsageDial label="Credits left" value={value} max={5} />
+            {value}/5 credits left
+          </div>
+        ))}
+      </div>,
+    ],
     [
       "Table",
       "Semantic rows and headers.",
