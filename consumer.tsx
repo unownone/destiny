@@ -1,5 +1,5 @@
 import "@unownone/destiny/style.css";
-import { Button, Input, RecordList } from "@unownone/destiny";
+import { Button, Input, MetricReadout, RecordList } from "@unownone/destiny";
 import type { ComponentProps } from "react";
 
 const action: ComponentProps<typeof Button> = {
@@ -241,3 +241,8 @@ import {
 >
   <Input />
 </SplitReviewDialog>;
+
+<MetricReadout label="Count" value={0} max={10} />;
+<MetricReadout label="Count" state="pending" status="Loading" />;
+// @ts-expect-error An unavailable result cannot present a numeric value.
+<MetricReadout label="Count" state="unavailable" status="Missing" value={0} />;

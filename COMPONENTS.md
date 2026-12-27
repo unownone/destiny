@@ -1,6 +1,6 @@
 # Destiny component inventory
 
-87 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
+88 interactive examples. Run `npm run dev` and open Components to filter by name, category or purpose. Regenerate this file with `node inventory.mjs`.
 
 ## Contextual editing
 
@@ -97,6 +97,7 @@
 
 | Component | Usage |
 | --- | --- |
+| `MetricReadout` | Show independent values with optional breakdowns. Illustrative data. |
 | `Table` | Semantic rows and headers. |
 | `DataTable` | Sort by clicking a column header. |
 | `BarChart` | Compare magnitudes alongside their numbers. |
@@ -152,6 +153,7 @@
 | [textarea](ui/textarea.tsx) | `Textarea` |
 | [record-list](ui/record-list.tsx) | `RecordList` |
 | [accordion](ui/accordion.tsx) | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent` |
+| [metric-readout](ui/metric-readout.tsx) | `MetricReadout`, `MetricReadoutProps` |
 | [alert-dialog](ui/alert-dialog.tsx) | `AlertDialog`, `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogMedia`, `AlertDialogOverlay`, `AlertDialogPortal`, `AlertDialogTitle`, `AlertDialogTrigger` |
 | [aspect-ratio](ui/aspect-ratio.tsx) | `AspectRatio` |
 | [attachment](ui/attachment.tsx) | `Attachment`, `AttachmentGroup`, `AttachmentMedia`, `AttachmentContent`, `AttachmentTitle`, `AttachmentDescription`, `AttachmentActions`, `AttachmentAction`, `AttachmentTrigger` |

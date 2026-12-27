@@ -1321,3 +1321,54 @@ button:enabled {
 [data-slot="code-block"] pre { grid-column: 1; grid-row: 2; min-width: 0; margin: 0; padding: .2rem .75rem .5rem; overflow-x: auto; font: .8125rem/1.35 ui-monospace, monospace; white-space: pre; }
 [data-slot="code-block"] [hidden] { display: none; }
 .destiny-code-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Metric readouts also live in narrow inspectors. */
+.destiny-metric[data-slot="card"] {
+  min-width: 0;
+  gap: 4px;
+  padding: clamp(10px, 3vw, 16px);
+  background: var(--background);
+  border-radius: var(--radius);
+  box-shadow: none;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.destiny-metric-value {
+  font-size: 2.125rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.destiny-metric [data-slot="accordion"] {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.destiny-metric [data-slot="accordion"] h3 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+.destiny-metric [data-slot="accordion-trigger"] {
+  min-height: 44px;
+  padding-block: 12px;
+  gap: 4px;
+}
+.destiny-metric-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}
+.destiny-metric-details [data-slot="badge"] {
+  max-width: 100%;
+  white-space: normal;
+}
+.destiny-metric-details > div {
+  flex-basis: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .destiny-metric * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

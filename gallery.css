@@ -241,6 +241,7 @@ textarea {
   border-top: 1px solid var(--border);
   padding: 26px 0 36px;
 }
+.specimen[data-demo="MetricReadout"],
 .specimen[data-demo="Bento"],
 .specimen[data-demo="LoopStrip"],
 .specimen[data-demo="FlowPipeline"],
@@ -496,3 +497,11 @@ textarea {
 .workspace-demo [data-slot=document-toolbar-actions] button{box-shadow:none}
 .workspace-demo [data-slot=revision-select]>span:first-child{font-size:13px}
 @media(max-width:767px){.workspace-demo-grid{grid-template-columns:minmax(0,1fr)}.workspace-demo{padding:6px}.workspace-demo [data-slot=document-toolbar]{flex-wrap:wrap}.workspace-demo [data-slot=document-toolbar-actions]{margin-left:auto}}
+.metric-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+  max-width: 700px;
+}

@@ -4,7 +4,7 @@ A shared React library and local reference for Resume AI and JobOS. Start with [
 
 ## Component catalog
 
-Browse the [87 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. Open **Icons** to search product and brand marks, switch sizes, and copy JSX. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
+Browse the [88 examples and complete export list](COMPONENTS.md) or open **Components** in the gallery. Search by name, group or usage. Try “multi select”, “date” and “keyboard”. Open **Icons** to search product and brand marks, switch sizes, and copy JSX. The gallery covers representative states. See the linked modules for every typed prop. Regenerate the inventory with `node inventory.mjs` when changing the examples or public exports.
 
 Text inputs and textareas use a single two-pixel stroke within the field bounds on focus. An invalid control keeps its error color. Forced-color mode uses the system highlight. Pair errors with visible text linked via aria-describedby.
 
@@ -190,3 +190,12 @@ Use `CodeBlock` for selectable commands or code. Pass `code`, a concise `label`,
 - `KeyValueList` renders a responsive semantic `<dl>` grid with hairline dividers and tabular numerals.
 - `DisclosureRow` wraps `Collapsible` with an accessible trigger, optional icon/detail text, and animated chevron.
 - `Alert` supports `default`, `warning` (using `--signal`), and `destructive` variants with `data-variant` and safe text wrapping.
+
+## Metric readouts
+
+Search **Components** for **MetricReadout**. Give each card a label and value,
+an optional maximum and a visible status for outdated snapshots. Pass a
+breakdown with a disclosure label, uniquely labelled items and an optional
+description. Each card expands independently. For pending or unavailable
+results, pass a state and status instead of a value. Zero remains visible.
+Applications supply formatted values, scoring rules and provenance.

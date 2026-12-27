@@ -7,6 +7,7 @@ export * from "./tabs.js";
 export * from "./textarea.js";
 export * from "./record-list.js";
 export * from "./accordion.js";
+export * from "./metric-readout.js";
 export * from "./alert-dialog.js";
 export * from "./aspect-ratio.js";
 export * from "./attachment.js";

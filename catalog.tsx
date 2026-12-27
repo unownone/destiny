@@ -1296,6 +1296,42 @@ const groups: Record<string, Demo[]> = {
   ],
   Data: [
     [
+      "MetricReadout",
+      "Show independent values with optional breakdowns. Illustrative data.",
+      <div className="metric-examples">
+        <D.MetricReadout
+          label="Resume quality"
+          value={82}
+          max={100}
+          breakdown={{
+            label: "Breakdown",
+            items: [
+              { label: "Clarity", value: 90 },
+              { label: "Impact", value: 74 },
+            ],
+            description: "Clear ownership. Missing a measured outcome.",
+            defaultOpen: true,
+          }}
+        />
+        <D.MetricReadout
+          label="Job match"
+          value={68}
+          max={100}
+          breakdown={{
+            label: "Breakdown",
+            items: [
+              { label: "Delivery", value: 88 },
+              { label: "Operations", value: 48 },
+            ],
+            description: "Six teams show reach. On-call scope is unclear.",
+          }}
+        />
+        <D.MetricReadout label="Previous result" value={0} status="Outdated" />
+        <D.MetricReadout label="Next result" state="pending" status="Calculating…" />
+        <D.MetricReadout label="Baseline" state="unavailable" status="No data" />
+      </div>,
+    ],
+    [
       "Table",
       "Semantic rows and headers.",
       <D.Table aria-label="Teams">
