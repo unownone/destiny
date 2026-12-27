@@ -182,3 +182,11 @@ Use `CodeBlock` for selectable commands or code. Pass `code`, a concise `label`,
 ## Document stories
 
 `DocumentScene` connects consumer-provided scene content to `LoopStrip` steps. It supports controlled `value` and `onValueChange` or an uncontrolled `defaultValue`, renders a readable initial state on the server, and does not edit or upload documents. Use fictional content and an explicit caption for illustrative scenes. `BranchScene` presents one source and an ordered list of related outputs; labels and content belong to the consumer. Both collapse to one column on narrow screens and have no autoplay.
+
+## Review dialogs and alerts
+
+- `SplitReviewDialog` renders a two-pane review modal with independent pane scrolling, a non-overlapping flex header, an optional pinned `banner` slot directly above `footer`, and non-remounting mobile pane switching (`controls` / `preview`).
+- `StepProgress` displays compact workflow progress (`pending`, `current`, `done`, `error`) with `aria-current="step"`.
+- `KeyValueList` renders a responsive semantic `<dl>` grid with hairline dividers and tabular numerals.
+- `DisclosureRow` wraps `Collapsible` with an accessible trigger, optional icon/detail text, and animated chevron.
+- `Alert` supports `default`, `warning` (using `--signal`), and `destructive` variants with `data-variant` and safe text wrapping.

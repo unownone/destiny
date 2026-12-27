@@ -211,3 +211,33 @@ import {
 import {DocumentScene, BranchScene} from "@unownone/destiny";
 <DocumentScene label="Example" steps={[{id:"one",label:"Start",description:"A draft",scene:<p>Example</p>}]} onValueChange={(index) => index.toFixed()} />;
 <BranchScene label="Variations" source={{id:"a",label:"Original"}} branches={[{id:"b",label:"Copy"}]} />;
+
+import {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  StepProgress,
+  KeyValueList,
+  DisclosureRow,
+  SplitReviewDialog,
+} from "@unownone/destiny";
+<Alert variant="warning">
+  <AlertTitle>Check link</AlertTitle>
+  <AlertDescription>Verify before importing.</AlertDescription>
+</Alert>;
+<StepProgress steps={["Choose file", { label: "Read", status: "error" }, "Review"]} current={1} />;
+<KeyValueList items={[{ label: "Paper", value: "Letter" }]} columns="auto" />;
+<DisclosureRow label="Source notes" detail="2 notes">
+  <p>Note</p>
+</DisclosureRow>;
+<SplitReviewDialog
+  open={false}
+  onOpenChange={() => {}}
+  title="Import resume"
+  headerExtra={<StepProgress steps={["Choose", "Review"]} current={1} />}
+  preview={<p>Preview</p>}
+  banner={<Alert variant="destructive"><AlertDescription>Conflict</AlertDescription></Alert>}
+  footer={<Button>Import</Button>}
+>
+  <Input />
+</SplitReviewDialog>;

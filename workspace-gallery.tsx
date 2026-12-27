@@ -23,7 +23,10 @@ export function WorkspaceControlsDemo() {
     [dirty, setDirty] = useState(false),
     [files, setFiles] = useState<File[]>([]),
     [empty, setEmpty] = useState(false),
-    [note, setNote] = useState("");
+    [note, setNote] = useState(""),
+    [reviewOpen, setReviewOpen] = useState(false),
+    [importName, setImportName] = useState("Example resume"),
+    [reviewError, setReviewError] = useState(false);
   const changeSize = (v: number) => {
     setSize(v);
     setDirty(true);
@@ -294,9 +297,92 @@ export function WorkspaceControlsDemo() {
           <D.Badge variant="secondary">Reviewing v{rev}</D.Badge>
         </div>
       </div>
-      <D.Button variant="ghost" size="sm" onClick={() => setEmpty((v) => !v)}>
-        {empty ? "Show compact import" : "Show empty-state import"}
-      </D.Button>
+      <div className="flex flex-wrap gap-2">
+        <D.Button variant="ghost" size="sm" onClick={() => setEmpty((v) => !v)}>
+          {empty ? "Show compact import" : "Show empty-state import"}
+        </D.Button>
+        <D.SplitReviewDialog
+          open={reviewOpen}
+          onOpenChange={setReviewOpen}
+          title="Import resume"
+          headerExtra={
+            <D.StepProgress
+              label="Import progress"
+              steps={["Choose file", "Read", "Review"]}
+              current={2}
+            />
+          }
+          trigger={
+            <D.Button variant="outline" size="sm">
+              Review import
+            </D.Button>
+          }
+          preview={
+            <div className="rounded border bg-background p-4 text-sm">
+              <strong>{importName || "Untitled resume"}</strong>
+              <p className="mt-2 text-muted-foreground">
+                Preview pane scrolls independently from review controls.
+              </p>
+            </div>
+          }
+          banner={
+            reviewError ? (
+              <D.Alert variant="destructive">
+                <D.AlertTitle>Revision conflict</D.AlertTitle>
+                <D.AlertDescription>
+                  Your edits are still here. Retry or save as a new resume.
+                </D.AlertDescription>
+              </D.Alert>
+            ) : undefined
+          }
+          footer={
+            <>
+              <D.Button
+                variant="ghost"
+                onClick={() => setReviewError((v) => !v)}
+              >
+                {reviewError ? "Clear conflict" : "Simulate conflict"}
+              </D.Button>
+              <D.Button
+                onClick={() => {
+                  setNote("Imported " + importName);
+                  setReviewOpen(false);
+                }}
+              >
+                Create imported resume
+              </D.Button>
+            </>
+          }
+        >
+          <D.Alert variant="warning">
+            <D.AlertTitle>Link needs confirmation</D.AlertTitle>
+            <D.AlertDescription>
+              Verify the destination URL before importing.
+            </D.AlertDescription>
+          </D.Alert>
+          <D.KeyValueList
+            label="Detected summary"
+            items={[
+              { label: "Structure", value: "3 sections · 6 bullets" },
+              { label: "Paper", value: "Letter" },
+              { label: "Font", value: "Inter" },
+              { label: "Links", value: "2 preserved" },
+            ]}
+          />
+          <D.CompactField label="Imported name" htmlFor="review-import-name">
+            <D.Input
+              id="review-import-name"
+              value={importName}
+              onChange={(e) => setImportName(e.target.value)}
+            />
+          </D.CompactField>
+          <D.DisclosureRow label="Source notes" detail="2 notes">
+            <p className="text-sm text-muted-foreground">
+              Decorative rules stay local. Original font matched to Inter.
+            </p>
+          </D.DisclosureRow>
+        </D.SplitReviewDialog>
+      </div>
       <D.FileDropRegion
         accept=".pdf,.docx,.tex,.zip"
         onFiles={setFiles}

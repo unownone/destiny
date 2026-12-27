@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { Check, FileUp, Minus, Plus, X } from "lucide-react";
+import { Check, ChevronRight, FileUp, Minus, Plus, X } from "lucide-react";
 import {
   AccordionItem,
   AccordionTrigger,
@@ -10,6 +10,11 @@ import {
 } from "./accordion.js";
 import { Badge } from "./badge.js";
 import { Button } from "./button.js";
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from "./collapsible.js";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./sheet.js";
 import { useDestinyPortal } from "./portal.js";
 
@@ -536,5 +541,298 @@ export function FileDropZone({
         {browseLabel}
       </Button>
     </div>
+  );
+}
+
+export type StepProgressStatus = "pending" | "current" | "done" | "error";
+export type StepProgressItem =
+  | string
+  | { label: string; status?: StepProgressStatus };
+
+/** Compact accessible step indicator for multi-stage review flows. */
+export function StepProgress({
+  steps,
+  current = 0,
+  errorIndex,
+  label = "Progress",
+  className,
+}: {
+  steps: readonly StepProgressItem[];
+  current?: number;
+  errorIndex?: number;
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <ol data-slot="step-progress" aria-label={label} className={className}>
+      {steps.map((item, index) => {
+        const text = typeof item === "string" ? item : item.label;
+        const explicit = typeof item === "string" ? undefined : item.status;
+        const status: StepProgressStatus =
+          explicit ??
+          (errorIndex === index
+            ? "error"
+            : index < current
+              ? "done"
+              : index === current
+                ? "current"
+                : "pending");
+        return (
+          <li
+            key={index}
+            data-slot="step-progress-item"
+            data-status={status}
+            aria-current={
+              status === "current" || status === "error" ? "step" : undefined
+            }
+          >
+            <span data-slot="step-indicator" aria-hidden>
+              {status === "done" ? (
+                <Check size={12} />
+              ) : status === "error" ? (
+                "!"
+              ) : (
+                index + 1
+              )}
+            </span>
+            <span data-slot="step-label">{text}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+export type KeyValueItem = { label: React.ReactNode; value: React.ReactNode };
+
+/** Semantic definition list grid with hairline dividers and tabular numerals. */
+export function KeyValueList({
+  items,
+  label,
+  columns = "auto",
+  className,
+}: {
+  items: readonly KeyValueItem[];
+  label?: string;
+  columns?: "auto" | "single";
+  className?: string;
+}) {
+  return (
+    <dl
+      data-slot="key-value-list"
+      data-columns={columns}
+      aria-label={label}
+      className={className}
+    >
+      {items.map((item, index) => (
+        <div key={index} data-slot="key-value-item">
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Reusable collapsible section row with optional icon, detail label, and chevron. */
+export function DisclosureRow({
+  label,
+  detail,
+  icon,
+  open,
+  defaultOpen,
+  onOpenChange,
+  children,
+  className,
+}: {
+  label: React.ReactNode;
+  detail?: React.ReactNode;
+  icon?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <Collapsible
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange}
+      data-slot="disclosure-row"
+      className={className}
+    >
+      <CollapsibleTrigger asChild>
+        <Button type="button" variant="ghost" data-slot="disclosure-trigger">
+          {icon && (
+            <span data-slot="disclosure-icon" aria-hidden>
+              {icon}
+            </span>
+          )}
+          <span data-slot="disclosure-label">{label}</span>
+          {detail !== undefined && detail !== null && detail !== "" && (
+            <span data-slot="disclosure-detail">{detail}</span>
+          )}
+          <ChevronRight data-slot="disclosure-chevron" size={16} aria-hidden />
+        </Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent animated data-slot="disclosure-content">
+        {children}
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+
+/** Wide two-pane review modal with independent pane scrolling, pinned banner/footer,
+ * and non-remounting mobile pane switching. */
+export function SplitReviewDialog({
+  open,
+  onOpenChange,
+  trigger,
+  title,
+  description,
+  headerExtra,
+  preview,
+  previewLabel = "Preview",
+  controlsLabel = "Review",
+  defaultMobilePane = "controls",
+  banner,
+  children,
+  footer,
+  closeDisabled = false,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
+  className,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  trigger?: React.ReactElement;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  headerExtra?: React.ReactNode;
+  preview?: React.ReactNode;
+  previewLabel?: string;
+  controlsLabel?: string;
+  defaultMobilePane?: "controls" | "preview";
+  banner?: React.ReactNode;
+  children: React.ReactNode;
+  footer?: React.ReactNode;
+  closeDisabled?: boolean;
+  onOpenAutoFocus?: React.ComponentProps<
+    typeof DialogPrimitive.Content
+  >["onOpenAutoFocus"];
+  onCloseAutoFocus?: React.ComponentProps<
+    typeof DialogPrimitive.Content
+  >["onCloseAutoFocus"];
+  className?: string;
+}) {
+  const portal = useDestinyPortal();
+  const [mobilePane, setMobilePane] = React.useState<"controls" | "preview">(
+    defaultMobilePane,
+  );
+  React.useEffect(() => {
+    if (!open) setMobilePane(defaultMobilePane);
+  }, [open, defaultMobilePane]);
+  const blockClose = (event: Event) => {
+    if (closeDisabled) event.preventDefault();
+  };
+  return (
+    <DialogPrimitive.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next && closeDisabled) return;
+        onOpenChange(next);
+      }}
+    >
+      {trigger && (
+        <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>
+      )}
+      <DialogPrimitive.Portal container={portal}>
+        <DialogPrimitive.Overlay data-slot="split-review-overlay" />
+        <DialogPrimitive.Content
+          data-slot="split-review-dialog"
+          className={className}
+          {...(!description ? { "aria-describedby": undefined } : {})}
+          onEscapeKeyDown={blockClose}
+          onPointerDownOutside={blockClose}
+          onInteractOutside={blockClose}
+          onOpenAutoFocus={onOpenAutoFocus}
+          onCloseAutoFocus={onCloseAutoFocus}
+        >
+          <header data-slot="split-review-header">
+            <div data-slot="split-review-heading">
+              <div data-slot="split-review-title-row">
+                <DialogPrimitive.Title>{title}</DialogPrimitive.Title>
+                {headerExtra && (
+                  <div data-slot="split-review-extra">{headerExtra}</div>
+                )}
+              </div>
+              {description && (
+                <DialogPrimitive.Description>
+                  {description}
+                </DialogPrimitive.Description>
+              )}
+            </div>
+            <DialogPrimitive.Close asChild>
+              <Button
+                type="button"
+                size="icon-sm"
+                variant="ghost"
+                aria-label="Close"
+                disabled={closeDisabled}
+                data-slot="split-review-close"
+              >
+                <X aria-hidden />
+              </Button>
+            </DialogPrimitive.Close>
+          </header>
+          {preview !== undefined && preview !== null && (
+            <div
+              data-slot="split-review-tabs"
+              role="group"
+              aria-label="Review view"
+            >
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                aria-pressed={mobilePane === "controls"}
+                onClick={() => setMobilePane("controls")}
+              >
+                {controlsLabel}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                aria-pressed={mobilePane === "preview"}
+                onClick={() => setMobilePane("preview")}
+              >
+                {previewLabel}
+              </Button>
+            </div>
+          )}
+          <div
+            data-slot="split-review-body"
+            data-split={preview !== undefined && preview !== null ? "true" : "false"}
+            data-active-pane={mobilePane}
+          >
+            {preview !== undefined && preview !== null && (
+              <aside data-slot="split-review-preview" aria-label={previewLabel}>
+                {preview}
+              </aside>
+            )}
+            <section
+              data-slot="split-review-controls"
+              aria-label={controlsLabel}
+            >
+              {children}
+            </section>
+          </div>
+          {banner && <div data-slot="split-review-banner">{banner}</div>}
+          {footer && <footer data-slot="split-review-footer">{footer}</footer>}
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
   );
 }
