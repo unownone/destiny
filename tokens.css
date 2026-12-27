@@ -1294,8 +1294,10 @@ button:enabled {
   }
 }
 
-[data-slot="code-block"] { border: 1px solid var(--border); border-radius: var(--radius); background: var(--secondary); color: var(--foreground); overflow: hidden; }
-[data-slot="code-block-header"] { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; border-bottom: 1px solid var(--border); font-size: .75rem; font-weight: 600; }
-[data-slot="code-block"] pre { margin: 0; padding: .9rem; overflow-x: auto; font: .875rem/1.5 ui-monospace, monospace; white-space: pre; }
+[data-slot="code-block"] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border: 1px solid var(--border); border-radius: var(--radius); background: var(--secondary); color: var(--foreground); overflow: hidden; }
+[data-slot="code-block-header"] { display: contents; }
+[data-slot="code-block-header"] > span { grid-column: 1; grid-row: 1; padding: .45rem .75rem 0; font-size: .625rem; font-weight: 600; line-height: 1.2; color: var(--muted-foreground); }
+[data-slot="code-block-header"] > button { grid-column: 2; grid-row: 1 / 3; margin: .25rem .4rem; }
+[data-slot="code-block"] pre { grid-column: 1; grid-row: 2; min-width: 0; margin: 0; padding: .2rem .75rem .5rem; overflow-x: auto; font: .8125rem/1.35 ui-monospace, monospace; white-space: pre; }
 [data-slot="code-block"] [hidden] { display: none; }
 .destiny-code-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
