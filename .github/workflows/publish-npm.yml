@@ -127,7 +127,12 @@ jobs:
           import {readFileSync} from "node:fs";
           import {createHash} from "node:crypto";
           const version = process.env.VERSION;
-          const result = await fetch("https://registry.npmjs.org/@unownone%2fdestiny/" + version);
+          const result = await fetch("https://registry.npmjs.org/@unownone%2fdestiny/" + version, {
+            cache: "no-store",
+            headers: {"Cache-Control": "no-cache"},
+            redirect: "error",
+            signal: AbortSignal.timeout(15000),
+          });
           if (result.status === 404) console.log("missing");
           else {
             if (!result.ok) throw Error("Registry lookup failed");
@@ -142,4 +147,20 @@ jobs:
           if [[ "$prior" == missing ]]; then
             npm publish "./$archive" --ignore-scripts --registry=https://registry.npmjs.org --access=public --tag "$DIST_TAG"
           fi
-          test "$(check_registry)" = identical
+          # npm publish can succeed before exact-version metadata is visible.
+          # Retry only 404; errors, invalid metadata and integrity mismatches are fatal.
+          # Never publish again while waiting for registry propagation.
+          for ((attempt=1; attempt<=12; attempt++)); do
+            observed=$(check_registry)
+            if [[ "$observed" == identical ]]; then
+              echo "Registry integrity verified for $VERSION"
+              exit 0
+            fi
+            test "$observed" = missing
+            if (( attempt < 12 )); then
+              echo "Registry metadata not visible yet ($attempt/12); waiting 5s"
+              sleep 5
+            fi
+          done
+          echo "Registry metadata not visible after 12 checks; verify before retrying the workflow." >&2
+          exit 1
