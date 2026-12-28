@@ -1,6 +1,6 @@
 {
   "name": "@unownone/destiny",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Shared React components and scoped light and dark themes for unownone products",
   "scripts": {
     "lib": "tsc && tailwindcss -i tokens.css -o dist/style.css && node scope.mjs",
@@ -21,7 +21,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
   "bugs": {
     "url": "https://github.com/unownone/destiny/issues"
@@ -62,7 +62,9 @@
   "files": [
     "dist",
     "NOTICE",
-    "audit-ui.mjs"
+    "audit-ui.mjs",
+    "LICENSE",
+    "HISTORICAL-LICENSE.md"
   ],
   "exports": {
     ".": {
@@ -80,7 +82,7 @@
   },
   "types": "./dist/index.d.ts",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   }
 }

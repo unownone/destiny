@@ -34,41 +34,16 @@ Use Node 24 and npm 11. From a clone, run `npm ci` and `npm run dev`. Open the U
 
 Edit components in `ui/` and semantic colors in `schemes.css`. Restart dev after changing utility classes or tokens to regenerate CSS. Gallery-only rules belong in `gallery.css`. Run `npm run build` for the ESM library, declarations and static gallery, then `npm test` and `npm run consumer`.
 
-## Install from GitHub Packages
+## Install from npm
 
-Commit this line in the consuming project's .npmrc (workspace root for pnpm).
-
-```ini
-@unownone:registry=https://npm.pkg.github.com
-```
-
-For local development, use a GitHub classic personal access token with read:packages from an account with package access. Enter the token at the password prompt. Keep credentials out of Git.
+Install the public package from the default npm registry. No token is needed for consumers.
 
 ```sh
-npm login --scope=@unownone --auth-type=legacy --registry=https://npm.pkg.github.com
 npm install --save-exact @unownone/destiny
-# For pnpm projects use pnpm add -E @unownone/destiny instead
+# For pnpm projects: pnpm add -E @unownone/destiny
 ```
 
-For GitHub Actions, grant each consuming repo Read under the package's Settings → Manage Actions access. Include unownone/jevsume and unownone/jobos when enabling their builds. Use the following in the install job. Adapt the working directory and lockfile command to the host project.
-
-```yaml
-permissions:
-  contents: read
-  packages: read
-steps:
-  - uses: actions/checkout@v4
-  - uses: actions/setup-node@v4
-    with:
-      node-version: 24
-      registry-url: https://npm.pkg.github.com
-      scope: '@unownone'
-  - run: npm ci
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
-
-For external builders use a read-only token stored as a build secret with registry-scoped npm authentication. Never bundle it into client code or Docker layers.
+Release setup and checksum-verified historical distribution are described in [npm releases](NPM-RELEASES.md).
 
 ```tsx
 import '@unownone/destiny/style.css'
@@ -209,3 +184,7 @@ gallery to exercise the transition.
 Use **UsageDial** with the remaining value, maximum and accessible label.
 Pair it with visible text such as “4/5 credits left”. Account balances, reset
 times and charge receipts belong to the consuming application.
+
+## License
+
+The original Destiny code is available under the [Apache License 2.0](LICENSE). Third-party code, assets, and marks retain their original rights and notices; see [NOTICE](NOTICE) and the [historical source grant](HISTORICAL-LICENSE.md).
