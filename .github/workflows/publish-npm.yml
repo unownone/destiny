@@ -1,0 +1,145 @@
+name: Destiny public npm
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      historical_version:
+        description: 'Historical stable version from reviewed checksum allowlist'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: destiny-public-npm
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'unownone/destiny' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.source.outputs.version }}
+      digest: ${{ steps.pack.outputs.digest }}
+      dist_tag: ${{ steps.source.outputs.dist_tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Pin npm
+        run: npm install --global npm@11.21.3 --ignore-scripts
+      - name: Verify source identity
+        id: source
+        env:
+          HISTORICAL: ${{ inputs.historical_version }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$GITHUB_REF" = refs/heads/main
+            version="$HISTORICAL"
+            commit=$(node scripts/release-npm.mjs source "$version" historical)
+            expected=$(node -e 'console.log(require("./scripts/npm-backfill.json")[process.argv[1]].sha256)' "$version")
+            git checkout --detach "$commit"
+            echo "EXPECTED_SHA=$expected" >> "$GITHUB_ENV"
+            echo "dist_tag=historical" >> "$GITHUB_OUTPUT"
+          else
+            version="${GITHUB_REF_NAME#v}"
+            commit=$(node scripts/release-npm.mjs source "$version" release)
+            node -e 'const p=require("./package.json"); if (!p.license || p.license === "UNLICENSED") process.exit(1)'
+            test -s LICENSE
+            echo "dist_tag=latest" >> "$GITHUB_OUTPUT"
+          fi
+          node -e 'const p=require("./package.json"); if(p.name!=="@unownone/destiny" || p.version!==process.argv[1]) process.exit(1)' "$version"
+          printf 'Source: %s %s\n' "$version" "$commit"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npm run audit:destiny --if-present
+      - run: npm run build
+      - run: npm test
+        env:
+          CHROMIUM: /usr/bin/google-chrome
+      - run: npm run consumer
+      - name: Pack tested source
+        id: pack
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/release"
+          archive="$RUNNER_TEMP/release/unownone-destiny-$VERSION.tgz"
+          digest=$(sha256sum "$archive" | cut -d' ' -f1)
+          if [[ -n "${EXPECTED_SHA:-}" ]]; then
+            test "$digest" = "$EXPECTED_SHA"
+          fi
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          printf '%s  %s\n' "$digest" "$(basename "$archive")" > "$RUNNER_TEMP/release/SHA256SUMS"
+          # Smoke-test the exact tarball instead of only a development checkout.
+          mkdir "$RUNNER_TEMP/smoke"
+          cd "$RUNNER_TEMP/smoke"
+          npm init -y
+          npm install --ignore-scripts --registry https://registry.npmjs.org "$archive" react@19 react-dom@19
+          node --input-type=module -e 'import { Button } from "@unownone/destiny"; import { accessSync } from "node:fs"; if (!Button) process.exit(1); accessSync(new URL(import.meta.resolve("@unownone/destiny/style.css")))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: destiny-npm
+          path: ${{ runner.temp }}/release/*
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - run: npm install --global npm@11.21.3 --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: destiny-npm
+      - name: Publish only missing immutable versions
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          EXPECTED: ${{ needs.build.outputs.digest }}
+          DIST_TAG: ${{ needs.build.outputs.dist_tag }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$DIST_TAG" == latest || "$DIST_TAG" == historical ]]
+          archive="unownone-destiny-$VERSION.tgz"
+          test "$(sha256sum "$archive" | cut -d' ' -f1)" = "$EXPECTED"
+          sha256sum -c SHA256SUMS
+          # A 404 permits publication; any other registry failure fails closed.
+          check_registry() {
+            ARCHIVE="$archive" node --input-type=module - <<'JS'
+          import {readFileSync} from "node:fs";
+          import {createHash} from "node:crypto";
+          const version = process.env.VERSION;
+          const result = await fetch("https://registry.npmjs.org/@unownone%2fdestiny/" + version);
+          if (result.status === 404) console.log("missing");
+          else {
+            if (!result.ok) throw Error("Registry lookup failed");
+            const meta = await result.json();
+            const integrity = "sha512-" + createHash("sha512").update(readFileSync(process.env.ARCHIVE)).digest("base64");
+            if (meta.name !== "@unownone/destiny" || meta.version !== version || meta.dist?.integrity !== integrity) throw Error("Existing registry artifact differs");
+            console.log("identical");
+          }
+          JS
+          }
+          prior=$(check_registry)
+          if [[ "$prior" == missing ]]; then
+            npm publish "./$archive" --ignore-scripts --registry=https://registry.npmjs.org --access=public --tag "$DIST_TAG"
+          fi
+          test "$(check_registry)" = identical

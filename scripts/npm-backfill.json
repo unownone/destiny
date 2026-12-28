@@ -1,0 +1,56 @@
+{
+  "1.0.0": {
+    "tag": "v1.0.0",
+    "commit": "05cfd81af70a8f18b9f4483b476923e50d9e159f78fef9c0c89df7861a115cc3",
+    "sha256": null,
+    "licenseReviewed": false
+  },
+  "1.0.1": {
+    "tag": "v1.0.1",
+    "commit": "ec5429d84f0049ed184989a21fe2a215e4c22cce518e7321d641f09718822a03",
+    "sha256": null,
+    "licenseReviewed": false
+  },
+  "1.1.0": {
+    "tag": "v1.1.0",
+    "commit": "eeab55d97438e792eefb247e594c56b0f1048b30f288fd66575677ace3009ca7",
+    "sha256": null,
+    "licenseReviewed": false
+  },
+  "1.2.0": {
+    "tag": "v1.2.0",
+    "commit": "fbd2bcac8b0f782fff1ff019690a8bc1c6d96280c2d5216cd3ace351e2d0ae6e",
+    "sha256": null,
+    "licenseReviewed": false
+  },
+  "1.3.0": {
+    "tag": "v1.3.0",
+    "commit": "74c51b9a658e104671765032e8ec1187c2d1781704d4ed0bea6a2434757719ad",
+    "sha256": null,
+    "licenseReviewed": false
+  },
+  "1.3.1": {
+    "tag": "v1.3.1",
+    "commit": "a8fa68b027f66ce34a8cf9679ac73a6fb56a04ac8c3a9f577e67081f78348130",
+    "sha256": null,
+    "licenseReviewed": false
+  },
+  "1.5.1": {
+    "tag": "v1.5.1",
+    "commit": "cfa31dfeba61ad29133d7112e050fb5c2ec08d4412fdd4a7a08b2ebd2df7f7e8",
+    "sha256": null,
+    "licenseReviewed": false
+  },
+  "1.6.0": {
+    "tag": "v1.6.0",
+    "commit": "3dca80155479f87574ff0b0bcaed16cfc54edf132625be986f14583c72151b2d",
+    "sha256": null,
+    "licenseReviewed": false
+  },
+  "1.7.0": {
+    "tag": "v1.7.0",
+    "commit": "a7a197377a13d16a74aff7291a0b1beb54efeebda5ed4a8b414588ddbd98d6e7",
+    "sha256": null,
+    "licenseReviewed": false
+  }
+}
