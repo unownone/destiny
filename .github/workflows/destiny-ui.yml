@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - run: node --test scripts/publish-npm-verification.test.mjs
       - run: npm ci
       - run: npm run audit:destiny
       - run: npm run build
