@@ -7,6 +7,7 @@ import {
   LoaderCircle,
   SlidersHorizontal,
   X,
+  GripVertical,
 } from "lucide-react";
 import { Button } from "./button.js";
 import { Input } from "./input.js";
@@ -613,4 +614,12 @@ export function FontPicker({
       )}
     </div>
   );
+}
+
+/** Keep the pointer drag target separate from editable text. Click opens
+ * the consumer's menu, which must also offer keyboard move actions. */
+export function BlockHandle({label, ...props}: Omit<React.ComponentProps<typeof Button>, "children" | "variant" | "size"> & {label:string}) {
+  return <Button type="button" variant="ghost" size="icon-sm" aria-label={label} title={label} {...props}>
+    <GripVertical aria-hidden="true"/>
+  </Button>
 }
