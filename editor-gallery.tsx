@@ -700,3 +700,23 @@ export function EditorPrimitiveDemo({
     </>
   );
 }
+
+export function WritingStudy(){
+ const [mode,setMode]=useState("Blank")
+ const [actions,setActions]=useState(false)
+ const [reverse,flip]=useState(false)
+ const lines=["Built a reporting dashboard for six teams.","Reduced report preparation by two hours a week."]
+ return <div>
+ <div className="writing-switch">{["Blank","Write","Review"].map(m=><D.Button key={m} variant={mode===m?"default":"ghost"} aria-pressed={mode===m} onClick={()=>{setMode(m);setActions(false)}}>{m}</D.Button>)}</div>
+ <div className="writing-study">
+ <div className="writing-paper">
+ {mode==="Blank"?<><h3>Your full name</h3><p>Email · Phone · Location</p><hr/><D.Button variant="outline" onClick={()=>setMode("Write")}><Plus/>Add sample experience</D.Button></>:<>
+ <h3>Alex Morgan</h3><p>alex@example.com</p><hr/>
+ <strong>Experience</strong><p>Studio North · Analyst</p>
+ <D.BlockHandle label="Experience actions" aria-expanded={actions} onClick={()=>setActions(!actions)}/>
+ {actions&&<D.Button variant="outline" onClick={()=>{flip(!reverse);setActions(false)}}>Swap bullets</D.Button>}
+ {(reverse?[...lines].reverse():lines).map(line=><p key={line}>{mode==="Review"&&line===lines[1]?<mark>• {line}</mark>:"• "+line}</p>)}</>}
+ </div>
+ {mode==="Review"&&<aside><strong>Review</strong><p>Time savings</p><blockquote>{lines[1]}</blockquote></aside>}
+ </div></div>
+}

@@ -517,3 +517,11 @@ textarea {
   top: 4px;
   right: 4px;
 }
+.writing-switch,.writing-study {display:flex;gap:8px;flex-wrap:wrap;padding:16px}
+.writing-study {background:var(--secondary);gap:16px}
+.writing-paper,.writing-study aside {background:var(--background);padding:clamp(16px,4vw,48px);overflow-wrap:anywhere;min-width:0}
+.writing-paper {flex:3 1 420px;min-height:320px}
+.writing-paper hr {margin:24px 0}
+.writing-study aside {flex:1 1 240px;padding:24px}
+.writing-study p {margin:8px 0}
+.writing-paper mark {background:var(--highlight);color:var(--foreground)}
